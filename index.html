@@ -1,26 +1,75 @@
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>anasayfa</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atölye Pusula | Ana Sayfa</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #f97316;
+            --accent-hover: #ea580c;
+            --bg-light: #f8fafc;
+            --text-dark: #334155;
+            --white: #ffffff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: var(--primary); color: var(--white); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-decoration: none; }
+        nav ul { list-style: none; display: flex; gap: 1.5rem; }
+        nav a { color: var(--white); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover, nav a.active { color: var(--accent); }
+        .hero { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); color: var(--white); text-align: center; padding: 4rem 1.5rem; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .hero p { max-width: 600px; margin: 0 auto 2rem; color: #cbd5e1; }
+        .btn { display: inline-block; background-color: var(--accent); color: var(--white); padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: bold; transition: background 0.3s; }
+        .btn:hover { background-color: var(--accent-hover); }
+        main { flex: 1; padding: 3rem 5%; max-width: 1200px; margin: 0 auto; width: 100%; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .card { background: var(--white); padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-top: 4px solid var(--accent); }
+        .card h3 { color: var(--primary); margin-bottom: 0.5rem; }
+        footer { background-color: var(--primary); color: #94a3b8; text-align: center; padding: 1.5rem; margin-top: auto; }
+    </style>
 </head>
-
 <body>
-  <center>
-    <a href="index.html"><img src="img/home.png" alt="anasayfa butonu" width="50" height="50"
-        style="display: block; margin: auto;"></a>
-    <h1>Web Tasarım Dersi Ödevleri</h1>
-    <a href="temelweb.html"><img src="img/tmelweb.jpg"
-        alt="temel web sitesi terimleri sayfasına giden buton" width="300" height="100"></a>
-    <a href="htmltag.html"><img src="img/htmltag.jpg" alt="html tagler sayfasına giden buton" width="300"
-        height="100"></a>
-    <a href="kedisitesi.html"><img src="img/cady.jpg"
-        alt="Kedilerin Dünyası: Tarihçeleri, Biyolojileri ve Davranış Özellikleri sayfasına giden buton" width="300" height="100"></a>
-    <a href="egzotikhayvan.html"><img src="img/egzo.jpg"
-        alt="egzotik hayvanlarla ilgili sayfaya giden buton" width="300" height="100"></a>
-  </center>
-</body>
+    <header>
+        <a href="bas.html" class="logo">Atölye Pusula</a>
+        <nav>
+            <ul>
+                <li><a href="bas.html" class="active">Ana Sayfa</a></li>
+                <li><a href="etkinlikler.html">Etkinlikler</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
 
+    <section class="hero">
+        <h1>Sanat, Teknoloji ve Kültür Buluşma Noktası</h1>
+        <p>Yaratıcı atölyeler, ilham verici söyleşiler ve uygulamalı eğitimlerle yeteneklerinizi keşfedin.</p>
+        <a href="etkinlikler.html" class="btn">Etkinlikleri İncele</a>
+    </section>
+
+    <main>
+        <div class="features">
+            <div class="card">
+                <h3>Uygulamalı Atölyeler</h3>
+                <p>Alanında uzman eğitmenlerle seramikten dijital tasarıma kadar pek çok alanda üretim yapın.</p>
+            </div>
+            <div class="card">
+                <h3>Kültür Söyleşileri</h3>
+                <p>Yazarlar, sanatçılar ve teknoloji liderleriyle bir araya gelerek yeni bakış açıları kazanın.</p>
+            </div>
+            <div class="card">
+                <h3>Topluluk ve Ağ</h3>
+                <p>Ortak ilgi alanlarına sahip katılımcılarla tanışın, projelerinizi birlikte geliştirin.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Atölye Pusula Kültür ve Sanat Merkezi. Tüm hakları saklıdır.</p>
+    </footer>
+</body>
 </html>

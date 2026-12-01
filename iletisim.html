@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atölye Pusula | İletişim</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #f97316;
+            --accent-hover: #ea580c;
+            --bg-light: #f8fafc;
+            --text-dark: #334155;
+            --white: #ffffff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: var(--primary); color: var(--white); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-decoration: none; }
+        nav ul { list-style: none; display: flex; gap: 1.5rem; }
+        nav a { color: var(--white); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover, nav a.active { color: var(--accent); }
+        main { flex: 1; padding: 3rem 5%; max-width: 800px; margin: 0 auto; width: 100%; }
+        .contact-box { background: var(--white); padding: 2.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        h1 { color: var(--primary); margin-bottom: 1.5rem; border-bottom: 3px solid var(--accent); display: inline-block; padding-bottom: 0.3rem; }
+        .form-group { margin-bottom: 1.2rem; }
+        label { display: block; margin-bottom: 0.4rem; font-weight: 600; color: var(--primary); }
+        input, select, textarea { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+        button { background-color: var(--accent); color: var(--white); border: none; padding: 0.8rem 1.8rem; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: background 0.3s; }
+        button:hover { background-color: var(--accent-hover); }
+        .info { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; font-size: 0.95rem; }
+        footer { background-color: var(--primary); color: #94a3b8; text-align: center; padding: 1.5rem; margin-top: auto; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="bas.html" class="logo">Atölye Pusula</a>
+        <nav>
+            <ul>
+                <li><a href="bas.html">Ana Sayfa</a></li>
+                <li><a href="etkinlikler.html">Etkinlikler</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                <li><a href="iletisim.html" class="active">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="contact-box">
+            <h1>İletişim & Kayıt</h1>
+            <form action="#" method="post">
+                <div class="form-group">
+                    <label for="name">Adınız Soyadınız</label>
+                    <input type="text" id="name" name="name" required placeholder="Örn: Ahmet Yılmaz">
+                </div>
+                <div class="form-group">
+                    <label for="email">E-posta Adresiniz</label>
+                    <input type="email" id="email" name="email" required placeholder="ornek@eposta.com">
+                </div>
+                <div class="form-group">
+                    <label for="event">İlgilendiğiniz Etkinlik</label>
+                    <select id="event" name="event">
+                        <option value="genel">Genel Bilgi / Soru</option>
+                        <option value="ai-tasarim">Yapay Zeka ve Görsel Tasarım Atölyesi</option>
+                        <option value="seramik">Modern Seramik ve Form Atölyesi</option>
+                        <option value="soylesi">Sürdürülebilir Şehirler Söyleşisi</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mesajınız</label>
+                    <textarea id="message" name="message" rows="4" required placeholder="Mesajınızı buraya yazabilirsiniz..."></textarea>
+                </div>
+                <button type="submit">Gönder</button>
+            </form>
+
+            <div class="info">
+                <p><strong>Adres:</strong> Kültür Mahallesi, Sanat Sokak No: 14, Merkez</p>
+                <p><strong>E-posta:</strong> iletisim@atolyepusula.org | <strong>Telefon:</strong> 0 (212) 555 01 99</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Atölye Pusula Kültür ve Sanat Merkezi. Tüm hakları saklıdır.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atölye Pusula | Etkinlikler</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #f97316;
+            --accent-hover: #ea580c;
+            --bg-light: #f8fafc;
+            --text-dark: #334155;
+            --white: #ffffff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: var(--primary); color: var(--white); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-decoration: none; }
+        nav ul { list-style: none; display: flex; gap: 1.5rem; }
+        nav a { color: var(--white); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover, nav a.active { color: var(--accent); }
+        main { flex: 1; padding: 3rem 5%; max-width: 1200px; margin: 0 auto; width: 100%; }
+        h1 { color: var(--primary); margin-bottom: 2rem; border-bottom: 3px solid var(--accent); display: inline-block; padding-bottom: 0.3rem; }
+        .event-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .event-card { background: var(--white); border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; }
+        .badge { background-color: #ffedd5; color: var(--accent-hover); font-size: 0.85rem; font-weight: bold; padding: 0.25rem 0.6rem; border-radius: 4px; display: inline-block; margin-bottom: 0.75rem; width: fit-content; }
+        .event-card h3 { color: var(--primary); margin-bottom: 0.5rem; }
+        .event-meta { font-size: 0.9rem; color: #64748b; margin: 1rem 0; }
+        .btn { display: inline-block; background-color: var(--primary); color: var(--white); padding: 0.6rem 1.2rem; border-radius: 6px; text-decoration: none; text-align: center; font-weight: 500; transition: background 0.3s; }
+        .btn:hover { background-color: var(--accent); }
+        footer { background-color: var(--primary); color: #94a3b8; text-align: center; padding: 1.5rem; margin-top: auto; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="bas.html" class="logo">Atölye Pusula</a>
+        <nav>
+            <ul>
+                <li><a href="bas.html">Ana Sayfa</a></li>
+                <li><a href="etkinlikler.html" class="active">Etkinlikler</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Yaklaşan Etkinlikler</h1>
+        <div class="event-grid">
+            <div class="event-card">
+                <div>
+                    <span class="badge">Dijital Sanat</span>
+                    <h3>Yapay Zeka ve Görsel Tasarım Atölyesi</h3>
+                    <p>Modern dijital araçlarla konsept tasarım oluşturma tekniklerini uygulamalı olarak öğrenin.</p>
+                </div>
+                <div>
+                    <div class="event-meta">📅 5 Aralık 2026 | ⏰ 14:00 - 17:00</div>
+                    <a href="iletisim.html" class="btn">Kayıt Ol</a>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <div>
+                    <span class="badge">El Sanatları</span>
+                    <h3>Modern Seramik ve Form Atölyesi</h3>
+                    <p>Çamur şekillendirme ve sırlama teknikleriyle kendi özgün tasarım objelerinizi üretin.</p>
+                </div>
+                <div>
+                    <div class="event-meta">📅 12 Aralık 2026 | ⏰ 11:00 - 15:00</div>
+                    <a href="iletisim.html" class="btn">Kayıt Ol</a>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <div>
+                    <span class="badge">Söyleşi</span>
+                    <h3>Sürdürülebilir Şehirler ve Kültür</h3>
+                    <p>Geleceğin kent yaşamında kültür sanat alanlarının rolü üzerine açık oturum.</p>
+                </div>
+                <div>
+                    <div class="event-meta">📅 19 Aralık 2026 | ⏰ 18:30 - 20:00</div>
+                    <a href="iletisim.html" class="btn">Kayıt Ol</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Atölye Pusula Kültür ve Sanat Merkezi. Tüm hakları saklıdır.</p>
+    </footer>
+</body>
+</html>
