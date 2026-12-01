@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isparta'nın Gülleri • Rosa Damascena Mirası (1888)</title>
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDFBF7',
+                        damask: {
+                            DEFAULT: '#881337',
+                            light: '#9E2A4B',
+                            dark: '#670D28'
+                        },
+                        blush: {
+                            DEFAULT: '#FFF1F2',
+                            deep: '#FFE4E6'
+                        },
+                        sage: {
+                            DEFAULT: '#3F6212',
+                            light: '#ECFCCB'
+                        },
+                        charcoal: '#1F2937'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Özel Kaydırma Çubuğu ve Botanik Detaylar */
+        body {
+            background-color: #FDFBF7;
+            color: #1F2937;
+            overflow-x: hidden;
+        }
+
+        /* Düşen Gül Yaprakları Animasyonu */
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(105vh) translateX(60px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes sway {
+            0%, 100% { margin-left: 0px; }
+            50% { margin-left: 35px; }
+        }
+
+        .petal {
+            position: absolute;
+            top: -50px;
+            pointer-events: none;
+            z-index: 5;
+            animation: fall linear infinite, sway ease-in-out infinite;
+        }
+
+        /* Özel Range Slider Stili */
+        input[type=range].rose-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range].rose-slider::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 10px;
+            cursor: pointer;
+            background: linear-gradient(90deg, #FFE4E6 0%, #881337 100%);
+            border-radius: 999px;
+        }
+
+        input[type=range].rose-slider::-webkit-slider-thumb {
+            height: 26px;
+            width: 26px;
+            border-radius: 50%;
+            background: #881337;
+            border: 3px solid #FDFBF7;
+            box-shadow: 0 4px 12px rgba(136, 19, 55, 0.4);
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -8px;
+            transition: transform 0.15s ease;
+        }
+
+        input[type=range].rose-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Yumuşak Geçişler */
+        .fade-in-up {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-damask selection:text-white">
+
+    <!-- =========================================================
+         1. STICKY GLASSMORPHISM NAVBAR
+         ========================================================= -->
+    <header class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-blush-deep/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center border border-damask/20 group-hover:scale-105 transition-transform">
+                        <!-- Dekoratif Gül İkonu SVG -->
+                        <svg class="w-6 h-6 text-damask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M12 3C9.5 3 8 5 8 7.5C8 10 10.5 11.5 12 11.5C13.5 11.5 16 10 16 7.5C16 5 14.5 3 12 3Z" fill="#FFE4E6"/>
+                            <path d="M12 11.5C8.5 11.5 5 9.5 5 6.5C5 11 7.5 15 12 15C16.5 15 19 11 19 6.5C19 9.5 15.5 11.5 12 11.5Z"/>
+                            <path d="M12 15V21M12 18C9.5 18 7.5 16.5 7 15M12 19.5C14.5 19.5 16.5 18 17 16.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold tracking-wider text-damask text-base sm:text-lg block leading-none">ISPARTA GÜLÜ</span>
+                        <span class="text-[11px] font-semibold tracking-[0.22em] text-sage uppercase mt-1 block">Miras • 1888</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Menü -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#tarihce" class="text-sm font-medium text-charcoal/80 hover:text-damask transition-colors">Tarihçe</a>
+                    <a href="#uretim-sureci" class="text-sm font-medium text-charcoal/80 hover:text-damask transition-colors">Üretim Süreci</a>
+                    <a href="#hesaplayici" class="text-sm font-medium text-charcoal/80 hover:text-damask transition-colors">Yağ Hesaplayıcı</a>
+                    <a href="#urunler" class="text-sm font-medium text-charcoal/80 hover:text-damask transition-colors">Ürünler</a>
+                    <a href="#gezi-rehberi" class="text-sm font-medium text-charcoal/80 hover:text-damask transition-colors">Gezi Rehberi</a>
+                </nav>
+
+                <!-- Sağ Kontroller: Yaprak Efekti Butonu & Mobil Menü -->
+                <div class="flex items-center gap-3">
+                    <button id="togglePetalsBtn" title="Gül yapraklarını aç/kapat" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold bg-blush text-damask border border-damask/20 hover:bg-blush-deep transition-all">
+                        <span id="petalStatusDot" class="w-2 h-2 rounded-full bg-damask animate-pulse"></span>
+                        <span class="hidden sm:inline">Gül Yaprakları</span>
+                    </button>
+
+                    <button id="mobileMenuBtn" aria-label="Menüyü Aç" class="md:hidden p-2.5 rounded-xl text-charcoal hover:bg-blush transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Açılır Menü -->
+        <div id="mobileMenu" class="hidden md:hidden bg-cream border-b border-blush-deep px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#tarihce" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-blush hover:text-damask">Tarihçe & Rosa Damascena</a>
+            <a href="#uretim-sureci" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-blush hover:text-damask">Hasat ve Damıtma Süreci</a>
+            <a href="#hesaplayici" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-blush hover:text-damask">Gül Yağı Hesaplayıcı</a>
+            <a href="#urunler" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-blush hover:text-damask">Isparta Gül Ürünleri</a>
+            <a href="#gezi-rehberi" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-blush hover:text-damask">Gezi Rehberi</a>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         2. HERO SECTION
+         ========================================================= -->
+    <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 bg-gradient-to-b from-blush/70 via-cream to-cream">
+        <!-- Düşen Gül Yaprakları Konteyneri -->
+        <div id="petalsContainer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+        <!-- Dekoratif Arka Plan Botanik SVG -->
+        <svg class="hidden lg:block absolute -right-24 top-8 w-[520px] h-[520px] text-damask/[0.04] pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+            <path d="M100,15 C120,15 140,35 140,60 C140,85 120,100 100,100 C80,100 60,85 60,60 C60,35 80,15 100,15 Z M100,100 C135,100 170,80 170,45 C170,95 145,140 100,140 C55,140 30,95 30,45 C30,80 65,100 100,100 Z M100,140 L100,190 M100,165 C75,165 55,150 50,135 M100,175 C125,175 145,160 150,145"/>
+        </svg>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Sol Metin Alanı -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-damask/15 shadow-sm mb-6">
+                        <span class="w-2 h-2 rounded-full bg-sage"></span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-damask">Dünyanın Gül Bahçesi • Rosa Damascena</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-[1.15] tracking-tight mb-6">
+                        Şafak Vaktinin Mucizesi: <span class="text-damask italic font-semibold">Isparta Gülü</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Toroslar'ın eteklerinde, 1000 metre rakımdaki serin sabah çiğiyle beslenen <em class="font-serif text-damask font-medium">Rosa damascena</em>, dünya gül yağı üretiminin <strong class="text-charcoal font-semibold">%65'ini</strong> tek başına karşılayarak parfümeri ve kozmetik dünyasının kalbinde yer alıyor.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#uretim-sureci" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-damask text-white font-semibold text-sm sm:text-base shadow-lg shadow-damask/25 hover:bg-damask-light transition-all text-center">
+                            Hasat Yolculuğunu Keşfet
+                        </a>
+                        <a href="#hesaplayici" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-damask font-semibold text-sm sm:text-base border border-damask/20 hover:bg-blush transition-all text-center">
+                            Gül Yağı Hesaplayıcı
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sağ Botanik İllüstrasyon Kartı -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-[4/5] rounded-[2.5rem] bg-gradient-to-br from-blush-deep via-blush to-white p-6 sm:p-8 shadow-2xl shadow-damask/10 border border-white flex flex-col justify-between overflow-hidden">
+                        <div class="flex items-center justify-between text-xs font-semibold text-damask/80 uppercase tracking-widest">
+                            <span>Botanik Arşiv</span>
+                            <span>No. 01 • Isparta</span>
+                        </div>
+
+                        <!-- Özel Sanat Eseri SVG Rosa Damascena İllüstrasyonu -->
+                        <div class="my-auto flex items-center justify-center py-4">
+                            <svg class="w-64 h-64 sm:w-72 sm:h-72 drop-shadow-xl" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Sap ve Yapraklar -->
+                                <path d="M150 165 C148 210, 152 245, 150 285" stroke="#3F6212" stroke-width="5" stroke-linecap="round"/>
+                                <!-- Sol Botanik Yaprak -->
+                                <path d="M149 215 C115 215, 92 195, 88 175 C115 175, 138 190, 149 215 Z" fill="#4D7C0F" stroke="#3F6212" stroke-width="2"/>
+                                <path d="M149 215 C125 202, 108 190, 95 180" stroke="#ECFCCB" stroke-width="1.2" stroke-linecap="round"/>
+                                <!-- Sağ Botanik Yaprak -->
+                                <path d="M151 238 C185 238, 210 218, 214 196 C186 196, 162 212, 151 238 Z" fill="#3F6212" stroke="#365314" stroke-width="2"/>
+                                <path d="M151 238 C176 224, 194 212, 206 202" stroke="#ECFCCB" stroke-width="1.2" stroke-linecap="round"/>
+                                <!-- Dikenler -->
+                                <path d="M148 195 L140 191 L148 201 Z" fill="#3F6212"/>
+                                <path d="M152 256 L160 252 L152 262 Z" fill="#3F6212"/>
+                                <!-- Çanak Yapraklar -->
+                                <path d="M150 168 C128 176, 108 170, 102 158 C120 156, 136 160, 150 168 Z" fill="#3F6212"/>
+                                <path d="M150 168 C172 176, 192 170, 198 158 C180 156, 164 160, 150 168 Z" fill="#3F6212"/>
+                                <!-- Dış Taç Yapraklar -->
+                                <path d="M150 166 C95 166, 68 122, 85 82 C102 98, 124 115, 150 166 Z" fill="#FDA4AF"/>
+                                <path d="M150 166 C205 166, 232 122, 215 82 C198 98, 176 115, 150 166 Z" fill="#FB7185"/>
+                                <!-- Orta Katman Yapraklar -->
+                                <path d="M150 164 C92 154, 84 96, 114 66 C126 88, 138 122, 150 164 Z" fill="#E11D48"/>
+                                <path d="M150 164 C208 154, 216 96, 186 66 C174 88, 162 122, 150 164 Z" fill="#BE123C"/>
+                                <!-- İç Taç Yapraklar -->
+                                <path d="M150 160 C112 146, 110 88, 150 56 C190 88, 188 146, 150 160 Z" fill="#9E2A4B"/>
+                                <!-- Gonca Merkezi -->
+                                <path d="M150 144 C128 134, 128 96, 150 76 C172 96, 172 134, 150 144 Z" fill="#881337"/>
+                                <path d="M138 102 C145 92, 155 92, 162 102" stroke="#FFE4E6" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M142 114 C148 108, 152 108, 158 114" stroke="#FECDD3" stroke-width="1.8" stroke-linecap="round"/>
+                                <!-- Sabah Çiği Damlaları -->
+                                <circle cx="112" cy="116" r="3.5" fill="#FFFFFF" fill-opacity="0.85"/>
+                                <circle cx="186" cy="108" r="2.8" fill="#FFFFFF" fill-opacity="0.8"/>
+                            </svg>
+                        </div>
+
+                        <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-4 border border-damask/10">
+                            <p class="font-serif italic text-damask text-base">"Bir damla gül yağında binlerce sabah çiğinin ve emeğin kokusu saklıdır."</p>
+                            <p class="text-xs text-charcoal/60 mt-1">Rosa damascena Mill. — Isparta</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ana Metrikler Çubuğu -->
+            <div class="mt-14 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-deep shadow-sm hover:shadow-md transition-shadow">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold text-damask block">%65</span>
+                    <span class="text-xs sm:text-sm font-medium text-charcoal/75 mt-1 block">Dünya Üretim Payı</span>
+                </div>
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-deep shadow-sm hover:shadow-md transition-shadow">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold text-damask block">4 Ton Gülden</span>
+                    <span class="text-xs sm:text-sm font-medium text-charcoal/75 mt-1 block">Yalnızca 1 Kg Saf Yağ</span>
+                </div>
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-deep shadow-sm hover:shadow-md transition-shadow">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold text-damask block">1888</span>
+                    <span class="text-xs sm:text-sm font-medium text-charcoal/75 mt-1 block">Yılından Gelen Miras</span>
+                </div>
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-deep shadow-sm hover:shadow-md transition-shadow">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold text-sage block">Mayıs - Haziran</span>
+                    <span class="text-xs sm:text-sm font-medium text-charcoal/75 mt-1 block">Büyük Hasat Dönemi</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Botanik Ayraç -->
+    <div class="flex items-center justify-center py-4 opacity-50">
+        <div class="h-px w-24 bg-damask/30"></div>
+        <svg class="w-6 h-6 mx-4 text-damask" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C9.5 6 6 8.5 2 12c4 3.5 7.5 6 10 10 2.5-4 6-6.5 10-10-4-3.5-7.5-6-10-10z"/>
+        </svg>
+        <div class="h-px w-24 bg-damask/30"></div>
+    </div>
+
+    <!-- =========================================================
+         3. TARİHÇE & ROSA DAMASCENA
+         ========================================================= -->
+    <section id="tarihce" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-sage">Köklü Miras & Coğrafi İşaret</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-4">Bir Bastonun İçinde Başlayan Efsane</h2>
+            <p class="text-charcoal/75 text-base sm:text-lg">
+                19. yüzyılın sonunda Isparta topraklarıyla buluşan yağ gülü, şehrin iklimi ve bereketli topraklarıyla bütünleşerek eşsiz bir kimlik kazandı.
+            </p>
+        </div>
+
+        <!-- İnteraktif Zaman Tüneli Sekmeleri -->
+        <div class="bg-white rounded-3xl p-6 sm:p-10 border border-blush-deep shadow-sm mb-14">
+            <div class="flex flex-wrap justify-center gap-3 mb-8" role="tablist">
+                <button data-era="1888" class="era-tab px-6 py-3 rounded-2xl text-sm font-semibold transition-all bg-damask text-white shadow-md">
+                    1888 • İlk Fidanlar
+                </button>
+                <button data-era="1935" class="era-tab px-6 py-3 rounded-2xl text-sm font-semibold transition-all bg-blush text-damask hover:bg-blush-deep">
+                    1935 • Modern Distilasyon
+                </button>
+                <button data-era="gunumuz" class="era-tab px-6 py-3 rounded-2xl text-sm font-semibold transition-all bg-blush text-damask hover:bg-blush-deep">
+                    Günümüz • Dünya Liderliği
+                </button>
+            </div>
+
+            <div id="eraContent" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center fade-in-up">
+                <!-- JavaScript ile dinamik doldurulacak -->
+            </div>
+        </div>
+
+        <!-- Neden Isparta Gülü? Özellik Kartları -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <div class="bg-blush/50 rounded-3xl p-7 border border-blush-deep hover:border-damask/30 transition-all">
+                <div class="w-12 h-12 rounded-2xl bg-white text-damask flex items-center justify-center shadow-sm mb-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-charcoal mb-2">1000+ Metre Rakım ve İklim</h3>
+                <p class="text-sm text-charcoal/75 leading-relaxed">
+                    Göller Yöresi'nin yüksek rakımı ve gece-gündüz sıcaklık farkı, gül yapraklarının strese girmeden yavaşça olgunlaşmasını ve uçucu yağ oranının zirveye çıkmasını sağlar.
+                </p>
+            </div>
+
+            <div class="bg-blush/50 rounded-3xl p-7 border border-blush-deep hover:border-damask/30 transition-all">
+                <div class="w-12 h-12 rounded-2xl bg-white text-sage flex items-center justify-center shadow-sm mb-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-charcoal mb-2">Sabah Çiği ve Yağ Kalitesi</h3>
+                <p class="text-sm text-charcoal/75 leading-relaxed">
+                    Şafak vakti yaprakların üzerine düşen serin çiğ damlaları, <em class="font-serif">citronellol</em> ve <em class="font-serif">geraniol</em> gibi değerli koku bileşenlerini yaprağın içine hapseder.
+                </p>
+            </div>
+
+            <div class="bg-blush/50 rounded-3xl p-7 border border-blush-deep hover:border-damask/30 transition-all">
+                <div class="w-12 h-12 rounded-2xl bg-white text-damask flex items-center justify-center shadow-sm mb-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-charcoal mb-2">Coğrafi İşaret Tescilli</h3>
+                <p class="text-sm text-charcoal/75 leading-relaxed">
+                    Isparta Gül Yağı ve Isparta Gülü coğrafi işaret tesciline sahiptir; dünyaca ünlü parfüm markalarının vazgeçilmez ana notası olarak ihraç edilmektedir.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         4. HASAT VE DAMITMA SÜRECİ (İNTERAKTİF 4 ADIM)
+         ========================================================= -->
+    <section id="uretim-sureci" class="py-16 sm:py-24 bg-blush/40 border-y border-blush-deep">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-damask">Bahçeden İmbiklere</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-4">Hasat ve Damıtma Yolculuğu</h2>
+                <p class="text-charcoal/75 text-base sm:text-lg">
+                    Gülün içindeki değerli uçucu yağları kaybetmemek için zamana karşı yarışılan dört aşamalı kadim ve bilimsel süreç.
+                </p>
+            </div>
+
+            <!-- 4 Adım Seçici Butonlar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                <button data-step="0" class="process-btn text-left p-5 rounded-2xl border-2 border-damask bg-white shadow-md transition-all">
+                    <span class="text-xs font-bold text-damask uppercase tracking-wider">Adım 01</span>
+                    <h3 class="font-serif text-lg font-bold text-charcoal mt-1">Şafak Vakti Toplama</h3>
+                    <span class="text-xs text-charcoal/60 block mt-1">05:00 - 10:00 Arası Elle Hasat</span>
+                </button>
+
+                <button data-step="1" class="process-btn text-left p-5 rounded-2xl border border-blush-deep bg-white/70 hover:bg-white transition-all">
+                    <span class="text-xs font-bold text-charcoal/50 uppercase tracking-wider">Adım 02</span>
+                    <h3 class="font-serif text-lg font-bold text-charcoal mt-1">Gülhaneye Hızlı Nakil</h3>
+                    <span class="text-xs text-charcoal/60 block mt-1">Uçucu Yağların Korunması</span>
+                </button>
+
+                <button data-step="2" class="process-btn text-left p-5 rounded-2xl border border-blush-deep bg-white/70 hover:bg-white transition-all">
+                    <span class="text-xs font-bold text-charcoal/50 uppercase tracking-wider">Adım 03</span>
+                    <h3 class="font-serif text-lg font-bold text-charcoal mt-1">Buhar Distilasyonu</h3>
+                    <span class="text-xs text-charcoal/60 block mt-1">Bakır İmbikler ve Modern Kazanlar</span>
+                </button>
+
+                <button data-step="3" class="process-btn text-left p-5 rounded-2xl border border-blush-deep bg-white/70 hover:bg-white transition-all">
+                    <span class="text-xs font-bold text-charcoal/50 uppercase tracking-wider">Adım 04</span>
+                    <h3 class="font-serif text-lg font-bold text-charcoal mt-1">Saf Yağ & Gül Suyu</h3>
+                    <span class="text-xs text-charcoal/60 block mt-1">Gülyağı, Gülsuyu ve Konkret</span>
+                </button>
+            </div>
+
+            <!-- Aktif Adım Detay Kartı -->
+            <div id="processDetailCard" class="bg-white rounded-3xl p-6 sm:p-10 border border-blush-deep shadow-lg">
+                <!-- JavaScript ile dinamik doldurulacak -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         5. İNTERAKTİF GÜL YAĞI & HASAT HESAPLAYICI
+         ========================================================= -->
+    <section id="hesaplayici" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-white via-blush/30 to-blush/70 rounded-[2.5rem] p-6 sm:p-12 border border-blush-deep shadow-xl">
+            <div class="max-w-3xl mx-auto text-center mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-damask/10 text-damask text-xs font-bold uppercase tracking-wider mb-3">
+                    İnteraktif Simülasyon
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mb-3">Gül Yağı & Hasat Hesaplayıcı</h2>
+                <p class="text-charcoal/75 text-sm sm:text-base">
+                    Toplanan gül çiçeği ağırlığını değiştirerek kaç adet gül toplandığını, ne kadar saf gül yağı ve doğal gül suyu elde edildiğini anlık olarak hesaplayın.
+                </p>
+            </div>
+
+            <!-- Giriş Alanı (Slider + Sayı Kutusu) -->
+            <div class="max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-blush-deep shadow-sm mb-10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <label for="roseWeightInput" class="font-serif text-lg sm:text-xl font-bold text-charcoal">
+                        Hasat Edilen Gül Ağırlığı (kg)
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="roseWeightInput" min="10" max="10000" step="10" value="4000"
+                            class="w-32 px-4 py-2.5 rounded-xl border border-damask/30 text-right font-bold text-lg text-damask focus:outline-none focus:ring-2 focus:ring-damask bg-blush/30">
+                        <span class="font-semibold text-charcoal/70">kg</span>
+                    </div>
+                </div>
+
+                <input type="range" id="roseWeightSlider" min="10" max="10000" step="10" value="4000" class="rose-slider">
+
+                <div class="flex justify-between text-xs font-medium text-charcoal/55 mt-3">
+                    <span>10 kg (Küçük Sepet)</span>
+                    <button type="button" id="preset4TonBtn" class="text-damask font-semibold hover:underline">4.000 kg (1 Kg Yağ Standardı)</button>
+                    <span>10.000 kg (10 Ton)</span>
+                </div>
+            </div>
+
+            <!-- Dinamik Çıktı Kartları -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Çıktı 1: Gül Çiçeği Adedi -->
+                <div class="bg-white rounded-3xl p-6 border border-blush-deep shadow-sm text-center">
+                    <div class="w-11 h-11 rounded-2xl bg-blush text-damask flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-charcoal/60 block">Yaklaşık Çiçek Adedi</span>
+                    <span id="outFlowerCount" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-2 block">1.520.000</span>
+                    <span class="text-xs text-charcoal/55 mt-1 block">~380 taze çiçek / kg</span>
+                </div>
+
+                <!-- Çıktı 2: Saf Gül Yağı -->
+                <div class="bg-damask text-white rounded-3xl p-6 shadow-lg shadow-damask/20 text-center">
+                    <div class="w-11 h-11 rounded-2xl bg-white/15 text-white flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blush-deep block">Saf Isparta Gül Yağı</span>
+                    <span id="outRoseOil" class="font-serif text-2xl sm:text-3xl font-bold mt-2 block">1.000 gr (1,00 kg)</span>
+                    <span class="text-xs text-blush-deep/90 mt-1 block">4.000 kg gülden 1 kg yağ</span>
+                </div>
+
+                <!-- Çıktı 3: Doğal Gül Suyu -->
+                <div class="bg-white rounded-3xl p-6 border border-blush-deep shadow-sm text-center">
+                    <div class="w-11 h-11 rounded-2xl bg-blush text-damask flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4.97 5.37-7 8.84-7 12a7 7 0 1014 0c0-3.16-2.03-6.63-7-12z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-charcoal/60 block">Doğal Gül Suyu (Hidrosol)</span>
+                    <span id="outRoseWater" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-2 block">3.000 Litre</span>
+                    <span class="text-xs text-charcoal/55 mt-1 block">1. distilasyon saf gül suyu</span>
+                </div>
+
+                <!-- Çıktı 4: Gereken Hasat İşçiliği -->
+                <div class="bg-white rounded-3xl p-6 border border-blush-deep shadow-sm text-center">
+                    <div class="w-11 h-11 rounded-2xl bg-sage-light text-sage flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-charcoal/60 block">Ortalama Hasat İşçiliği</span>
+                    <span id="outLaborHours" class="font-serif text-2xl sm:text-3xl font-bold text-sage mt-2 block">500 Saat</span>
+                    <span class="text-xs text-charcoal/55 mt-1 block">Ortalama 8 kg / saat elle toplama</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         6. ISPARTA GÜL ÜRÜNLERİ KATALOĞU
+         ========================================================= -->
+    <section id="urunler" class="py-16 sm:py-24 bg-blush/35 border-t border-blush-deep">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-xs font-bold tracking-[0.2em] uppercase text-sage">Doğal & Geleneksel</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2">Isparta Gül Ürünleri Kataloğu</h2>
+                </div>
+
+                <!-- Kategori Filtre Butonları -->
+                <div class="flex flex-wrap gap-2" id="productFilters">
+                    <button data-filter="Tümü" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-damask text-white shadow-sm transition-all">Tümü</button>
+                    <button data-filter="Esans & Bakım" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-charcoal hover:bg-blush border border-blush-deep transition-all">Esans & Bakım</button>
+                    <button data-filter="Gastronomi" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-charcoal hover:bg-blush border border-blush-deep transition-all">Gastronomi</button>
+                    <button data-filter="Geleneksel" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-charcoal hover:bg-blush border border-blush-deep transition-all">Geleneksel</button>
+                </div>
+            </div>
+
+            <!-- Ürün Kartları Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- JavaScript ile dinamik oluşturulacak -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         7. ISPARTA GÜL TURİZMİ & GEZİ REHBERİ
+         ========================================================= -->
+    <section id="gezi-rehberi" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-bold tracking-[0.2em] uppercase text-damask">Rota & Deneyim</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-4">Isparta Gül Turizmi & Gezi Rehberi</h2>
+            <p class="text-charcoal/75 text-base sm:text-lg">
+                Pembe gül bahçelerinin arasında yürümek, şafak hasadına katılmak ve geleneksel gülyağı fabrikalarını görmek için en özel duraklar.
+            </p>
+        </div>
+
+        <!-- Destinasyon Kartları -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            <!-- Güneykent -->
+            <div class="bg-white rounded-3xl overflow-hidden border border-blush-deep shadow-sm hover:shadow-xl transition-all flex flex-col">
+                <div class="h-44 bg-gradient-to-r from-damask to-damask-light p-6 flex flex-col justify-between text-white relative overflow-hidden">
+                    <span class="inline-block w-fit px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-sm">Gül Kasabası</span>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold">Güneykent</h3>
+                        <p class="text-xs text-blush-deep">Gönen • Isparta Merkez'e 35 km</p>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <p class="text-sm text-charcoal/80 leading-relaxed mb-5">
+                        Isparta gül turizminin kalbi olan Güneykent'te sabah 05:30'da köylülerle birlikte gül toplayabilir, tarihi gül yağı fabrikalarını ve Yunus Emre Türbesi'ni ziyaret edebilirsiniz.
+                    </p>
+                    <div class="pt-4 border-t border-blush-deep flex items-center justify-between text-xs font-semibold text-damask">
+                        <span>Öne Çıkan: Şafak Hasadı Deneyimi</span>
+                        <span>Mayıs - Haziran</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Isparta Gül Müzesi -->
+            <div class="bg-white rounded-3xl overflow-hidden border border-blush-deep shadow-sm hover:shadow-xl transition-all flex flex-col">
+                <div class="h-44 bg-gradient-to-r from-sage to-[#4D7C0F] p-6 flex flex-col justify-between text-white relative overflow-hidden">
+                    <span class="inline-block w-fit px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-sm">Kültür & Tarih</span>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold">Isparta Gül Müzesi</h3>
+                        <p class="text-xs text-sage-light">Isparta Şehir Merkezi</p>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <p class="text-sm text-charcoal/80 leading-relaxed mb-5">
+                        1888'den günümüze gülcülük tarihini, tarihi bakır imbikleri, ilk distilasyon araçlarını ve dünyanın dört bir yanından Isparta gül yağı içeren ikonik parfüm şişelerini görebilirsiniz.
+                    </p>
+                    <div class="pt-4 border-t border-blush-deep flex items-center justify-between text-xs font-semibold text-sage">
+                        <span>Öne Çıkan: Tarihi Bakır İmbikler</span>
+                        <span>Yıl Boyu Açık</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ardıçlı Köyü -->
+            <div class="bg-white rounded-3xl overflow-hidden border border-blush-deep shadow-sm hover:shadow-xl transition-all flex flex-col">
+                <div class="h-44 bg-gradient-to-r from-[#9E2A4B] to-[#BE123C] p-6 flex flex-col justify-between text-white relative overflow-hidden">
+                    <span class="inline-block w-fit px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-sm">Doğa & Fotoğraf</span>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold">Ardıçlı Köyü Bahçeleri</h3>
+                        <p class="text-xs text-blush-deep">Gönen • Panoramik Gül Vadisi</p>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <p class="text-sm text-charcoal/80 leading-relaxed mb-5">
+                        Toros yamaçlarına yayılan geniş gül tarlaları ve geleneksel taş evleriyle fotoğraf tutkunları için eşsiz gün doğumu manzaraları ve sakin yürüyüş rotaları sunar.
+                    </p>
+                    <div class="pt-4 border-t border-blush-deep flex items-center justify-between text-xs font-semibold text-damask">
+                        <span>Öne Çıkan: Gün Doğumu Fotoğrafçılığı</span>
+                        <span>Mayıs Ortası</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ziyaretçi İpuçları Kutusu -->
+        <div class="bg-blush/70 rounded-3xl p-6 sm:p-8 border border-damask/15">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal mb-5 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-damask text-white flex items-center justify-center text-sm">✦</span>
+                Ziyaretçiler İçin Altın Tavsiyeler
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white/90 rounded-2xl p-5">
+                    <h4 class="font-bold text-sm text-damask mb-1.5">1. En İyi Ziyaret Zamanı</h4>
+                    <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
+                        Gül bahçelerinin en yoğun çiçek açtığı dönem <strong>15 Mayıs – 20 Haziran</strong> tarihleri arasıdır.
+                    </p>
+                </div>
+                <div class="bg-white/90 rounded-2xl p-5">
+                    <h4 class="font-bold text-sm text-damask mb-1.5">2. Sabah 05:30 Kuralı</h4>
+                    <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
+                        Güller güneş yükselmeden toplandığı için bahçeleri pembe çiçeklerle dolu görmek adına gün doğumunda tarlada olun.
+                    </p>
+                </div>
+                <div class="bg-white/90 rounded-2xl p-5">
+                    <h4 class="font-bold text-sm text-damask mb-1.5">3. Kıyafet ve Fotoğraf</h4>
+                    <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
+                        Sabah çiği nedeniyle ayakkabılarınız ıslanabilir; su geçirmez rahat ayakkabı ve sabah serinliği için ince bir ceket önerilir.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         8. FOOTER
+         ========================================================= -->
+    <footer class="bg-charcoal text-cream pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <div class="md:col-span-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-3 h-3 rounded-full bg-blush-deep"></span>
+                        <span class="font-serif text-xl font-bold tracking-wider text-white">ISPARTA GÜLÜ • 1888</span>
+                    </div>
+                    <p class="text-sm text-cream/75 leading-relaxed max-w-md mb-5">
+                        Şafak vakti elleriyle gül toplayan Ispartalı üreticilerimize, gül işçilerimize ve bu kadim mirası nesilden nesile aktaran tüm emekçilere saygıyla.
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-blush-deep">
+                        <span>📍 Isparta Koordinatları:</span>
+                        <span>37.7648° N, 30.5566° E</span>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="font-serif font-semibold text-white mb-4">Hızlı Bağlantılar</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/70">
+                        <li><a href="#tarihce" class="hover:text-blush-deep transition-colors">Tarihçe & Rosa Damascena</a></li>
+                        <li><a href="#uretim-sureci" class="hover:text-blush-deep transition-colors">Hasat ve Damıtma</a></li>
+                        <li><a href="#hesaplayici" class="hover:text-blush-deep transition-colors">Gül Yağı Hesaplayıcı</a></li>
+                        <li><a href="#urunler" class="hover:text-blush-deep transition-colors">Ürün Kataloğu</a></li>
+                        <li><a href="#gezi-rehberi" class="hover:text-blush-deep transition-colors">Gezi Rehberi</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="font-serif font-semibold text-white mb-4">Botanik Kimlik</h4>
+                    <ul class="space-y-2 text-xs text-cream/70">
+                        <li><strong class="text-white">Tür:</strong> Rosa damascena Mill.</li>
+                        <li><strong class="text-white">Aile:</strong> Rosaceae (Gülgiller)</li>
+                        <li><strong class="text-white">Hasat:</strong> Mayıs - Haziran</li>
+                        <li><strong class="text-white">Tescil:</strong> Coğrafi İşaretli Ürün</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-cream/50 gap-4">
+                <p>© 2026 Isparta'nın Gülleri Kültür ve Tanıtım Rehberi. Tüm hakları saklıdır.</p>
+                <p>Dünyanın Gül Bahçesi • Isparta, Türkiye</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         ÜRÜN DETAY MODALI
+         ========================================================= -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
+        <div class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-blush-deep shadow-2xl relative fade-in-up">
+            <button id="closeModalBtn" aria-label="Kapat" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-blush text-damask flex items-center justify-center hover:bg-damask hover:text-white transition-colors">
+                ✕
+            </button>
+            <div id="modalContent">
+                <!-- JavaScript ile doldurulacak -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT UYGULAMA MANTIĞI
+         ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* -----------------------------------------------------
+               1. DÜŞEN GÜL YAPRAKLARI EFEKTİ (HERO)
+               ----------------------------------------------------- */
+            const petalsContainer = document.getElementById('petalsContainer');
+            const togglePetalsBtn = document.getElementById('togglePetalsBtn');
+            const petalStatusDot = document.getElementById('petalStatusDot');
+            let petalsActive = true;
+
+            function createPetals() {
+                petalsContainer.innerHTML = '';
+                const petalColors = ['#FDA4AF', '#FB7185', '#E11D48', '#FFE4E6', '#9E2A4B'];
+                const count = 16;
+
+                for (let i = 0; i < count; i++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    const size = Math.random() * 14 + 12;
+                    const left = Math.random() * 100;
+                    const duration = Math.random() * 7 + 8;
+                    const delay = Math.random() * 8;
+                    const color = petalColors[Math.floor(Math.random() * petalColors.length)];
+
+                    petal.style.left = `${left}%`;
+                    petal.style.animationDuration = `${duration}s, ${Math.random() * 3 + 2}s`;
+                    petal.style.animationDelay = `${delay}s`;
+
+                    petal.innerHTML = `
+                        <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" style="opacity: 0.75;">
+                            <path d="M12 2C7 5 4 10 6 16C8 20 14 22 18 18C22 14 19 6 12 2Z"/>
+                        </svg>
+                    `;
+                    petalsContainer.appendChild(petal);
+                }
+            }
+
+            createPetals();
+
+            togglePetalsBtn.addEventListener('click', () => {
+                petalsActive = !petalsActive;
+                petalsContainer.style.display = petalsActive ? 'block' : 'none';
+                petalStatusDot.classList.toggle('bg-damask', petalsActive);
+                petalStatusDot.classList.toggle('bg-gray-400', !petalsActive);
+                petalStatusDot.classList.toggle('animate-pulse', petalsActive);
+            });
+
+            /* -----------------------------------------------------
+               2. MOBİL MENÜ KONTROLÜ
+               ----------------------------------------------------- */
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            /* -----------------------------------------------------
+               3. TARİHÇE ZAMAN TÜNELİ VERİLERİ VE ETKİLEŞİMİ
+               ----------------------------------------------------- */
+            const eraData = {
+                '1888': {
+                    year: '1888',
+                    subtitle: 'Müftüzade İsmail Efendi ve İlk Gül Fidanları',
+                    title: 'Bastonun İçinde Gelen Bereket',
+                    description: 'Isparta gülcülüğünün kurucusu kabul edilen Müftüzade İsmail Efendi, Bulgaristan’ın Kızanlık bölgesinden getirdiği yağ gülü çeliklerini 1888 yılında Isparta’daki bahçesine dikti. İlk yıllarda zorlu denemelerin ardından 1892’de ilk saf gülyağı damıtıldı ve şehrin kaderi değişti.',
+                    highlight: 'İlk dikim alanı: Isparta Merkez Gülcü Mahallesi',
+                    stat: '135+ Yıllık Gelenek'
+                },
+                '1935': {
+                    year: '1935',
+                    subtitle: 'Cumhuriyet Dönemi Sanayileşme Atılımı',
+                    title: 'İlk Modern Gülyağı Fabrikası',
+                    description: 'Geleneksel köylü imbiklerinin yanı sıra 1935 yılında Atatürk’ün talimatları ve devlet desteğiyle Isparta’da ilk modern buharlı gülyağı fabrikası kuruldu. Bu adım kalite standardizasyonunu sağladı ve Isparta gülyağının Avrupa parfüm merkezlerine doğrudan ihracatının önünü açtı.',
+                    highlight: 'Standart kalite ve uluslararası ticaretin başlangıcı',
+                    stat: 'Modern Distilasyon Çağı'
+                },
+                'gunumuz': {
+                    year: 'Günümüz',
+                    subtitle: 'Küresel Parfümerinin Vazgeçilmez Merkezi',
+                    title: 'Dünya Gül Yağı Üretiminin %65’i',
+                    description: 'Bugün Isparta ve çevresinde yaklaşık 35 bin dekar alanda 10 bini aşkın aile gül tarımı yapmaktadır. Yıllık ortalama 10-12 bin ton gül çiçeği işlenerek dünya kozmetik ve parfüm devlerinin en prestijli formüllerine hayat vermektedir.',
+                    highlight: 'Fransa, ABD, İsviçre ve Almanya başta olmak üzere dünya çapında ihracat',
+                    stat: '%65 Küresel Pazar Payı'
+                }
+            };
+
+            const eraTabs = document.querySelectorAll('.era-tab');
+            const eraContent = document.getElementById('eraContent');
+
+            function renderEra(key) {
+                const item = eraData[key];
+                eraContent.innerHTML = `
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-blush text-damask text-xs font-bold">${item.subtitle}</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">${item.title}</h3>
+                        <p class="text-charcoal/80 leading-relaxed text-sm sm:text-base">${item.description}</p>
+                        <div class="pt-2 flex items-center gap-2 text-xs sm:text-sm font-semibold text-sage">
+                            <span>✦</span>
+                            <span>${item.highlight}</span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <div class="rounded-3xl bg-gradient-to-br from-blush to-blush-deep/60 p-8 border border-damask/15 text-center">
+                            <span class="font-serif text-5xl sm:text-6xl font-bold text-damask block">${item.year}</span>
+                            <span class="mt-3 inline-block px-4 py-1.5 rounded-full bg-white text-charcoal font-semibold text-xs shadow-sm">${item.stat}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderEra('1888');
+
+            eraTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    eraTabs.forEach(t => {
+                        t.classList.remove('bg-damask', 'text-white', 'shadow-md');
+                        t.classList.add('bg-blush', 'text-damask');
+                    });
+                    tab.classList.remove('bg-blush', 'text-damask');
+                    tab.classList.add('bg-damask', 'text-white', 'shadow-md');
+                    renderEra(tab.dataset.era);
+                });
+            });
+
+            /* -----------------------------------------------------
+               4. ÜRETİM SÜRECİ (4 ADIM İNTERAKTİF)
+               ----------------------------------------------------- */
+            const processSteps = [
+                {
+                    step: '01',
+                    title: 'Şafak Vakti Elle Hasat (05:00 - 10:00)',
+                    desc: 'Gül hasadı gün doğmadan hemen önce başlar. Güneş ışınları yaprakları ısıtmadan ve içindeki uçucu yağlar buharlaşmadan, tam açmış pembe güller tek tek elle toplanır. Saat 10:00’dan sonra sıcaklık arttığı için toplama işlemine ara verilir.',
+                    metrics: ['İdeal Sıcaklık: 12°C - 18°C', 'Toplama Hızı: ~8 kg / saat'],
+                    tip: 'Sabah çiğiyle toplanan güllerin yağ verimi öğle saatlerine göre %30 daha yüksektir.'
+                },
+                {
+                    step: '02',
+                    title: 'Gülhaneye Hızlı Nakil ve Kabul',
+                    desc: 'Çuvallara doldurulan taze gül çiçekleri bekletilmeden ve ezilmeden alım merkezlerine, oradan da gülhanelerdeki damıtma kazanlarına ulaştırılır. Bekleyen güllerde fermantasyon başlayacağı için aynı gün işleme alınması kritiktir.',
+                    metrics: ['Maksimum Bekleme: 4 - 6 Saat', 'Hava Alan Özel Çuvallar'],
+                    tip: 'Gül çiçeklerinin kızışmaması için gölgede ve havadar ortamda taşınması gerekir.'
+                },
+                {
+                    step: '03',
+                    title: 'Buhar Distilasyonu (İmbikleme)',
+                    desc: 'Gül çiçekleri su ile birlikte paslanmaz çelik veya geleneksel bakır imbik kazanlarına yüklenir. Yaklaşık 1,5 - 2 saat süren buhar distilasyonu sırasında su buharı gül yapraklarındaki mikroskobik yağ keseciklerini patlatarak taşır.',
+                    metrics: ['Distilasyon Süresi: ~120 Dakika', 'Oran: 1 Ton Gül + 3 Ton Su'],
+                    tip: 'Soğutma serpantinlerinden geçen buhar tekrar sıvılaşarak toplama kaplarına akar.'
+                },
+                {
+                    step: '04',
+                    title: 'Saf Gül Yağı ve Gül Suyu Ayrışımı',
+                    desc: 'Distilasyon sonunda elde edilen sıvının üst kısmında yoğunluğu sudan hafif olan altın sarısı "Saf Gül Yağı" birikir ve özel şırıngalarla alınır. Altta kalan aromatik sıvı ise %100 doğal "Gül Suyu"dur. Ayrıca hekzan ekstraksiyonu ile katı formda "Gül Konkreti" üretilir.',
+                    metrics: ['Verim: 4.000 kg Gül = 1 kg Yağ', '280+ Değerli Koku Bileşeni'],
+                    tip: 'Saf gül yağı 18°C’nin altında kristalleşerek donar; el sıcaklığında yeniden sıvılaşır.'
+                }
+            ];
+
+            const processBtns = document.querySelectorAll('.process-btn');
+            const processDetailCard = document.getElementById('processDetailCard');
+
+            function renderProcessStep(index) {
+                const s = processSteps[index];
+                processDetailCard.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center fade-in-up">
+                        <div class="lg:col-span-8 space-y-4">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-damask text-white text-xs font-bold">
+                                <span>Aşama ${s.step} / 04</span>
+                            </div>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">${s.title}</h3>
+                            <p class="text-charcoal/80 text-sm sm:text-base leading-relaxed">${s.desc}</p>
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                ${s.metrics.map(m => `<span class="px-4 py-2 rounded-xl bg-blush text-damask text-xs font-semibold">${m}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="lg:col-span-4 bg-sage-light/60 rounded-2xl p-6 border border-sage/20">
+                            <span class="text-xs font-bold uppercase tracking-wider text-sage block mb-2">Usta Notu</span>
+                            <p class="text-sm text-charcoal/85 font-medium leading-relaxed">"${s.tip}"</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderProcessStep(0);
+
+            processBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    processBtns.forEach(b => {
+                        b.classList.remove('border-2', 'border-damask', 'bg-white', 'shadow-md');
+                        b.classList.add('border', 'border-blush-deep', 'bg-white/70');
+                    });
+                    btn.classList.remove('border', 'border-blush-deep', 'bg-white/70');
+                    btn.classList.add('border-2', 'border-damask', 'bg-white', 'shadow-md');
+                    renderProcessStep(parseInt(btn.dataset.step, 10));
+                });
+            });
+
+            /* -----------------------------------------------------
+               5. İNTERAKTİF GÜL YAĞI HESAPLAYICI
+               ----------------------------------------------------- */
+            const weightSlider = document.getElementById('roseWeightSlider');
+            const weightInput = document.getElementById('roseWeightInput');
+            const preset4TonBtn = document.getElementById('preset4TonBtn');
+
+            const outFlowerCount = document.getElementById('outFlowerCount');
+            const outRoseOil = document.getElementById('outRoseOil');
+            const outRoseWater = document.getElementById('outRoseWater');
+            const outLaborHours = document.getElementById('outLaborHours');
+
+            function updateCalculator(val) {
+                let kg = parseFloat(val);
+                if (isNaN(kg) || kg < 10) kg = 10;
+                if (kg > 10000) kg = 10000;
+
+                weightSlider.value = kg;
+                weightInput.value = kg;
+
+                // Hesaplama Formülleri:
+                // 1 kg gül ≈ 380 adet çiçek
+                const flowers = Math.round(kg * 380);
+                // 4.000 kg gülden 1.000 gr (1 kg) saf gül yağı
+                const oilGrams = (kg / 4000) * 1000;
+                const oilKg = oilGrams / 1000;
+                // 1 kg gülden ~0.75 litre saf 1. distilasyon gül suyu
+                const roseWaterLiters = Math.round(kg * 0.75);
+                // Ortalama 1 işçi saatte 8 kg gül toplar
+                const laborHours = Math.round(kg / 8);
+
+                outFlowerCount.textContent = flowers.toLocaleString('tr-TR');
+                
+                if (oilGrams >= 1000) {
+                    outRoseOil.textContent = `${oilGrams.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} gr (${oilKg.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kg)`;
+                } else {
+                    outRoseOil.textContent = `${oilGrams.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} gram`;
+                }
+
+                outRoseWater.textContent = `${roseWaterLiters.toLocaleString('tr-TR')} Litre`;
+                outLaborHours.textContent = `${laborHours.toLocaleString('tr-TR')} Saat`;
+            }
+
+            weightSlider.addEventListener('input', (e) => updateCalculator(e.target.value));
+            weightInput.addEventListener('input', (e) => {
+                if (e.target.value !== '') updateCalculator(e.target.value);
+            });
+            weightInput.addEventListener('blur', (e) => updateCalculator(e.target.value));
+            preset4TonBtn.addEventListener('click', () => updateCalculator(4000));
+
+            updateCalculator(4000);
+
+            /* -----------------------------------------------------
+               6. ÜRÜNLER KATALOĞU & FİLTRELEME & MODAL
+               ----------------------------------------------------- */
+            const products = [
+                {
+                    id: 1,
+                    name: 'Saf Isparta Gül Yağı',
+                    category: 'Esans & Bakım',
+                    badge: '%100 Saf Distilasyon',
+                    shortDesc: '4 ton taze Rosa damascena çiçeğinden buhar distilasyonu ile elde edilen değerli uçucu yağ.',
+                    benefits: 'Cilt bariyerini onarır, yaşlanma belirtilerine karşı antioksidan koruma sağlar ve aromaterapide zihni sakinleştirir.',
+                    usage: 'Taşıyıcı bir yağ (jojoba veya tatlı badem yağı) içine 1-2 damla seyreltilerek cilde uygulanır veya difüzörde kullanılır.'
+                },
+                {
+                    id: 2,
+                    name: '%100 Doğal Gül Suyu',
+                    category: 'Esans & Bakım',
+                    badge: 'Yağı Alınmamış Hidrosol',
+                    shortDesc: 'Katkısız, koruyucusuz, ilk distilasyondan elde edilen doğal cilt toniği ve ferahlatıcı.',
+                    benefits: 'Gözenekleri sıkılaştırır, cildin pH dengesini düzenler, kızarıklıkları yatıştırır ve doğal parlaklık verir.',
+                    usage: 'Sabah ve akşam temiz cilde pamuk yardımıyla veya sprey başlıkla doğrudan sıkılarak tonik olarak kullanılır.'
+                },
+                {
+                    id: 3,
+                    name: 'Geleneksel Gül Reçeli',
+                    category: 'Gastronomi',
+                    badge: 'Coğrafi İşaretli Lezzet',
+                    shortDesc: 'Mayıs ayında toplanan kokulu gül yapraklarının limon suyu ve pancar şekeriyle kaynatılmasıyla hazırlanır.',
+                    benefits: 'Doğal antioksidanlar içerir, sindirimi rahatlatır ve kahvaltı sofralarına eşsiz bir çiçeksi aroma katar.',
+                    usage: 'Kahvaltılarda kaymak veya tereyağı eşliğinde tüketilebilir; sütlü tatlıların ve pastaların üzerinde sos olarak kullanılabilir.'
+                },
+                {
+                    id: 4,
+                    name: 'Gül Yapraklı Lokum',
+                    category: 'Gastronomi',
+                    badge: 'El Yapımı İkramlık',
+                    shortDesc: 'Doğal gül suyu ve kurutulmuş yenilebilir gül yapraklarıyla kaplanmış yumuşacık geleneksel lokum.',
+                    benefits: 'Yapay esans yerine gerçek Isparta gül suyu ile aromalandırıldığı için ferah ve hafif bir tat sunar.',
+                    usage: 'Türk kahvesi yanında klasik bir ikramlık olarak servis edilir.'
+                },
+                {
+                    id: 5,
+                    name: 'Gül Özlü El ve Yüz Kremi',
+                    category: 'Esans & Bakım',
+                    badge: 'Yoğun Nemlendirici',
+                    shortDesc: 'Isparta gül yağı ve E vitamini ile zenginleştirilmiş, hızlı emilen günlük bakım kremi.',
+                    benefits: 'Kuruyan ve hassaslaşan cildi derinlemesine nemlendirir, yağlı his bırakmadan yumuşaklık kazandırır.',
+                    usage: 'Gün içinde ihtiyaç duyuldukça temiz el ve yüz bölgesine nazik masajla uygulanır.'
+                },
+                {
+                    id: 6,
+                    name: 'Doğal Gül Sabunu',
+                    category: 'Geleneksel',
+                    badge: 'Soğuk Üretim • Zeytinyağlı',
+                    shortDesc: 'Saf zeytinyağı, gül suyu ve kurutulmuş gül yaprağı parçacıklarıyla hazırlanan el kesimi sabun.',
+                    benefits: 'Cildi kurutmadan nazikçe arındırır, doğal peeling etkisiyle ölü derilerin uzaklaştırılmasına yardımcı olur.',
+                    usage: 'El, yüz ve vücut temizliğinde köpürtülerek kullanılır; kullanım sonrası kuru zeminde muhafaza edilmelidir.'
+                }
+            ];
+
+            const productsGrid = document.getElementById('productsGrid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const productModal = document.getElementById('productModal');
+            const modalContent = document.getElementById('modalContent');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+
+            function renderProducts(filter = 'Tümü') {
+                const filtered = filter === 'Tümü' ? products : products.filter(p => p.category === filter);
+                productsGrid.innerHTML = filtered.map(p => `
+                    <div class="bg-white rounded-3xl p-6 border border-blush-deep shadow-sm hover:shadow-xl transition-all flex flex-col justify-between fade-in-up">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-blush text-damask text-xs font-semibold">${p.category}</span>
+                                <span class="text-[11px] font-medium text-sage">${p.badge}</span>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blush to-blush-deep text-damask flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                    <path d="M12 3C9.5 3 8 5 8 7.5C8 10 10.5 11.5 12 11.5C13.5 11.5 16 10 16 7.5C16 5 14.5 3 12 3Z"/>
+                                    <path d="M12 11.5C8.5 11.5 5 9.5 5 6.5C5 11 7.5 15 12 15C16.5 15 19 11 19 6.5C19 9.5 15.5 11.5 12 11.5Z"/>
+                                    <path d="M12 15V21" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-charcoal mb-2">${p.name}</h3>
+                            <p class="text-sm text-charcoal/75 leading-relaxed mb-6">${p.shortDesc}</p>
+                        </div>
+                        <button data-id="${p.id}" class="open-modal-btn w-full py-3 px-4 rounded-xl bg-blush/70 text-damask font-semibold text-sm hover:bg-damask hover:text-white transition-colors">
+                            Detayları İncele
+                        </button>
+                    </div>
+                `).join('');
+
+                document.querySelectorAll('.open-modal-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const prod = products.find(item => item.id === parseInt(btn.dataset.id, 10));
+                        if (prod) openProductModal(prod);
+                    });
+                });
+            }
+
+            function openProductModal(prod) {
+                modalContent.innerHTML = `
+                    <span class="inline-block px-3 py-1 rounded-full bg-blush text-damask text-xs font-bold mb-3">${prod.category} • ${prod.badge}</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mb-3">${prod.name}</h3>
+                    <p class="text-sm text-charcoal/80 leading-relaxed mb-5">${prod.shortDesc}</p>
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-2xl p-4 border border-blush-deep">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-sage mb-1">Faydaları & Özellikleri</h4>
+                            <p class="text-sm text-charcoal/85 leading-relaxed">${prod.benefits}</p>
+                        </div>
+                        <div class="bg-blush/50 rounded-2xl p-4 border border-damask/15">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-damask mb-1">Kullanım Önerisi</h4>
+                            <p class="text-sm text-charcoal/85 leading-relaxed">${prod.usage}</p>
+                        </div>
+                    </div>
+                `;
+                productModal.classList.remove('hidden');
+                productModal.classList.add('flex');
+            }
+
+            closeModalBtn.addEventListener('click', () => {
+                productModal.classList.add('hidden');
+                productModal.classList.remove('flex');
+            });
+
+            productModal.addEventListener('click', (e) => {
+                if (e.target === productModal) {
+                    productModal.classList.add('hidden');
+                    productModal.classList.remove('flex');
+                }
+            });
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-damask', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-white', 'text-charcoal', 'border', 'border-blush-deep');
+                    });
+                    btn.classList.remove('bg-white', 'text-charcoal', 'border', 'border-blush-deep');
+                    btn.classList.add('bg-damask', 'text-white', 'shadow-sm');
+                    renderProducts(btn.dataset.filter);
+                });
+            });
+
+            renderProducts('Tümü');
+        });
+    </script>
+</body>
+</html>
