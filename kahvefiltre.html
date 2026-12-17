@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kahve Köşesi - Filtre ve Detay</title>
+  <link rel="stylesheet" href="kahvefiltre.css">
+</head>
+
+<body>
+  <header class="ust">
+    <div class="kap">
+      <span class="logo">Kahve Köşesi</span>
+      <a href="index.html" style="display: inline-block;">
+        <img src="img/home.png" alt="anasayfa butonu" width="50" height="50" style="display: block; margin: auto;">
+      </a>
+      <div class="sepet">
+        <span>Sepet: <span id="adet">0</span> ürün, <span id="toplam">0</span> TL</span>
+        <button id="temizle" type="button">Temizle</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="kap">
+    <h2>Menümüz</h2>
+    <div class="filtreler">
+      <button class="filtre aktif" type="button" data-kategori="hepsi">Hepsi</button>
+      <button class="filtre" type="button" data-kategori="icecek">İçecekler</button>
+      <button class="filtre" type="button" data-kategori="tatli">Tatlılar</button>
+    </div>
+
+    <div class="kartlar">
+      <article class="kart" data-kategori="icecek" data-fiyat="60">
+        <h3>Espresso</h3>
+        <p>60 TL</p>
+        <button class="ekle" type="button">Sepete Ekle</button>
+        <button class="detay-dugme" type="button">Detay</button>
+        <p class="detay">Çift shot, 30 ml.</p>
+      </article>
+      <article class="kart" data-kategori="icecek" data-fiyat="85">
+        <h3>Latte</h3>
+        <p>85 TL</p>
+        <button class="ekle" type="button">Sepete Ekle</button>
+        <button class="detay-dugme" type="button">Detay</button>
+        <p class="detay">Tek shot espresso ve 200 ml süt.</p>
+      </article>
+      <article class="kart" data-kategori="icecek" data-fiyat="65">
+        <h3>Türk Kahvesi</h3>
+        <p>65 TL</p>
+        <button class="ekle" type="button">Sepete Ekle</button>
+        <button class="detay-dugme" type="button">Detay</button>
+        <p class="detay">Orta şekerli, lokum ile servis edilir.</p>
+      </article>
+      <article class="kart" data-kategori="icecek" data-fiyat="70">
+        <h3>Filtre Kahve</h3>
+        <p>70 TL</p>
+        <button class="ekle" type="button">Sepete Ekle</button>
+        <button class="detay-dugme" type="button">Detay</button>
+        <p class="detay">Günün çekirdeğinden, 250 ml.</p>
+      </article>
+      <article class="kart" data-kategori="tatli" data-fiyat="110">
+        <h3>Cheesecake</h3>
+        <p>110 TL</p>
+        <button class="ekle" type="button">Sepete Ekle</button>
+        <button class="detay-dugme" type="button">Detay</button>
+        <p class="detay">Frambuaz soslu, bir dilim.</p>
+      </article>
+      <article class="kart" data-kategori="tatli" data-fiyat="95">
+        <h3>Brownie</h3>
+        <p>95 TL</p>
+        <button class="ekle" type="button">Sepete Ekle</button>
+        <button class="detay-dugme" type="button">Detay</button>
+        <p class="detay">Cevizli, sıcak servis edilir.</p>
+      </article>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="kahvefiltre.js"></script>
+</body>
+
+</html>

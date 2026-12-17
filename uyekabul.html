@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Üye Kabul Formu</title>
+  <link rel="stylesheet" href="uyekabul.css">
+</head>
+
+<body>
+  <main class="kapsayici">
+    <div style="text-align: center; margin-bottom: 12px;">
+      <a href="index.html" style="display: inline-block;">
+        <img src="img/home.png" alt="anasayfa butonu" width="50" height="50" style="display: block; margin: auto;">
+      </a>
+    </div>
+    <h1>Üye Kabul Formu</h1>
+
+    <form id="uyeForm" novalidate>
+      <div class="alan">
+        <label for="ad">Ad</label>
+        <input type="text" id="ad" placeholder="Adınızı girin" autocomplete="off">
+      </div>
+
+      <div class="alan">
+        <label for="soyad">Soyad</label>
+        <input type="text" id="soyad" placeholder="Soyadınızı girin" autocomplete="off">
+      </div>
+
+      <div class="alan">
+        <label for="tc">TC Kimlik Numarası</label>
+        <input type="text" id="tc" maxlength="11" inputmode="numeric" placeholder="11 haneli TC Kimlik No"
+          autocomplete="off">
+      </div>
+
+      <div class="alan">
+        <label>Doğum Tarihi</label>
+        <div class="tarih-grubu">
+          <input type="number" id="gun" placeholder="Gün" min="1" max="31">
+          <input type="number" id="ay" placeholder="Ay" min="1" max="12">
+          <input type="number" id="yil" placeholder="Yıl" min="1900" max="2026">
+        </div>
+      </div>
+
+      <button type="submit" id="gonderBtn">Üyeliği Tamamla</button>
+    </form>
+
+    <div id="uyari" class="mesaj hata" role="alert"></div>
+    <div id="basari" class="mesaj onay"></div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="uyekabul.js"></script>
+</body>
+
+</html>

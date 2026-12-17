@@ -1,0 +1,23 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.5;
+  color: #2b2118;
+  background: #faf6f1;
+}
+
+.kutu { width: min(100%, 560px); margin: 2rem auto; padding: 1.5rem; background: #fff; border: 2px solid #e6dccf; border-radius: 12px; }
+h1 { margin: 0 0 1rem; font-size: 1.6rem; }
+#form { display: flex; gap: 0.5rem; }
+#yeni { flex: 1; min-width: 0; padding: 0.5rem 0.75rem; border: 2px solid #e6dccf; border-radius: 6px; font: inherit; }
+button { padding: 0.5rem 1rem; border: 0; border-radius: 6px; background: #3b2a1e; color: #fff; font: inherit; cursor: pointer; }
+#uyari { display: none; margin: 0.5rem 0 0; color: #b3261e; }
+#liste { margin: 1rem 0; padding: 0; list-style: none; }
+#liste li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.6rem 0; border-bottom: 1px solid #e6dccf; }
+#liste .metin { flex: 1; cursor: pointer; }
+#liste li.bitti .metin { text-decoration: line-through; color: #8a7b6c; }
+#liste .sil { padding: 0.25rem 0.6rem; background: #c8a27a; color: #2b2118; }
+.durum { margin: 0; color: #6b5a4a; }

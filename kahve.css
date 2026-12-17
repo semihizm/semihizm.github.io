@@ -1,0 +1,125 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.5;
+  color: #2b2118;
+  background: #faf6f1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.kap {
+  width: min(100% - 2rem, 1100px);
+  margin-inline: auto;
+}
+
+/* ÜST BÖLÜM: telefonda alt alta */
+.ust {
+  background: #3b2a1e;
+  color: #fff;
+}
+
+.ust .kap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.menu a {
+  color: #e8d9c8;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  color: #fff;
+}
+
+/* HERO */
+.hero {
+  background: #c8a27a;
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.75rem, 5vw, 3rem);
+}
+
+.hero p {
+  margin: 0;
+}
+
+/* KARTLAR: telefonda 1 sütun */
+main {
+  padding: 2rem 0;
+  flex: 1;
+}
+
+.kartlar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.kart {
+  background: #fff;
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid #e6dccf;
+}
+
+.kart h3 {
+  margin: 0 0 0.25rem;
+}
+
+.kart p {
+  margin: 0;
+}
+
+.alt {
+  background: #3b2a1e;
+  color: #e8d9c8;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+/* TABLET: 600 px ve üstü */
+@media (min-width: 600px) {
+  .kartlar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MASAÜSTÜ: 900 px ve üstü */
+@media (min-width: 900px) {
+  .ust .kap {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .kartlar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
