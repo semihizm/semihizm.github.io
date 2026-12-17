@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="tr" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Isparta'nın Gülleri • Rosa Damascena Mirası (1888)</title>
-    
+
     <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -56,12 +59,15 @@
                 transform: translateY(-10vh) translateX(0) rotate(0deg);
                 opacity: 0;
             }
+
             10% {
                 opacity: 0.85;
             }
+
             90% {
                 opacity: 0.7;
             }
+
             100% {
                 transform: translateY(105vh) translateX(60px) rotate(360deg);
                 opacity: 0;
@@ -69,8 +75,15 @@
         }
 
         @keyframes sway {
-            0%, 100% { margin-left: 0px; }
-            50% { margin-left: 35px; }
+
+            0%,
+            100% {
+                margin-left: 0px;
+            }
+
+            50% {
+                margin-left: 35px;
+            }
         }
 
         .petal {
@@ -119,11 +132,19 @@
         }
 
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
+
 <body class="font-sans antialiased selection:bg-damask selection:text-white">
 
     <!-- =========================================================
@@ -134,39 +155,63 @@
             <div class="flex items-center justify-between h-20">
                 <!-- Logo -->
                 <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center border border-damask/20 group-hover:scale-105 transition-transform">
+                    <div
+                        class="w-10 h-10 rounded-full bg-blush flex items-center justify-center border border-damask/20 group-hover:scale-105 transition-transform">
                         <!-- Dekoratif Gül İkonu SVG -->
-                        <svg class="w-6 h-6 text-damask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                            <path d="M12 3C9.5 3 8 5 8 7.5C8 10 10.5 11.5 12 11.5C13.5 11.5 16 10 16 7.5C16 5 14.5 3 12 3Z" fill="#FFE4E6"/>
-                            <path d="M12 11.5C8.5 11.5 5 9.5 5 6.5C5 11 7.5 15 12 15C16.5 15 19 11 19 6.5C19 9.5 15.5 11.5 12 11.5Z"/>
-                            <path d="M12 15V21M12 18C9.5 18 7.5 16.5 7 15M12 19.5C14.5 19.5 16.5 18 17 16.5" stroke-linecap="round"/>
+                        <svg class="w-6 h-6 text-damask" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.6">
+                            <path
+                                d="M12 3C9.5 3 8 5 8 7.5C8 10 10.5 11.5 12 11.5C13.5 11.5 16 10 16 7.5C16 5 14.5 3 12 3Z"
+                                fill="#FFE4E6" />
+                            <path
+                                d="M12 11.5C8.5 11.5 5 9.5 5 6.5C5 11 7.5 15 12 15C16.5 15 19 11 19 6.5C19 9.5 15.5 11.5 12 11.5Z" />
+                            <path d="M12 15V21M12 18C9.5 18 7.5 16.5 7 15M12 19.5C14.5 19.5 16.5 18 17 16.5"
+                                stroke-linecap="round" />
                         </svg>
                     </div>
                     <div>
-                        <span class="font-serif font-bold tracking-wider text-damask text-base sm:text-lg block leading-none">ISPARTA GÜLÜ</span>
-                        <span class="text-[11px] font-semibold tracking-[0.22em] text-sage uppercase mt-1 block">Miras • 1888</span>
+                        <span
+                            class="font-serif font-bold tracking-wider text-damask text-base sm:text-lg block leading-none">ISPARTA
+                            GÜLÜ</span>
+                        <span class="text-[11px] font-semibold tracking-[0.22em] text-sage uppercase mt-1 block">Miras •
+                            1888</span>
                     </div>
                 </a>
 
                 <!-- Masaüstü Menü -->
                 <nav class="hidden md:flex items-center space-x-8">
-                    <a href="#tarihce" class="text-sm font-medium text-charcoal/80 hover:text-damask transition-colors">Tarihçe</a>
-                    <a href="#uretim-sureci" class="text-sm font-medium text-charcoal/80 hover:text-damask transition-colors">Üretim Süreci</a>
-                    <a href="#hesaplayici" class="text-sm font-medium text-charcoal/80 hover:text-damask transition-colors">Yağ Hesaplayıcı</a>
-                    <a href="#urunler" class="text-sm font-medium text-charcoal/80 hover:text-damask transition-colors">Ürünler</a>
-                    <a href="#gezi-rehberi" class="text-sm font-medium text-charcoal/80 hover:text-damask transition-colors">Gezi Rehberi</a>
+                    <a href="#tarihce"
+                        class="text-sm font-medium text-charcoal/80 hover:text-damask transition-colors">Tarihçe</a>
+                    <a href="#uretim-sureci"
+                        class="text-sm font-medium text-charcoal/80 hover:text-damask transition-colors">Üretim
+                        Süreci</a>
+                    <a href="#hesaplayici"
+                        class="text-sm font-medium text-charcoal/80 hover:text-damask transition-colors">Yağ
+                        Hesaplayıcı</a>
+                    <a href="#urunler"
+                        class="text-sm font-medium text-charcoal/80 hover:text-damask transition-colors">Ürünler</a>
+                    <a href="#gezi-rehberi"
+                        class="text-sm font-medium text-charcoal/80 hover:text-damask transition-colors">Gezi
+                        Rehberi</a>
                 </nav>
 
                 <!-- Sağ Kontroller: Yaprak Efekti Butonu & Mobil Menü -->
                 <div class="flex items-center gap-3">
-                    <button id="togglePetalsBtn" title="Gül yapraklarını aç/kapat" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold bg-blush text-damask border border-damask/20 hover:bg-blush-deep transition-all">
+                    <a href="index.html" style="display: inline-block;">
+                        <img src="img/home.png" alt="anasayfa butonu" width="50" height="50"
+                            style="display: block; margin: auto;">
+                    </a>
+                    <button id="togglePetalsBtn" title="Gül yapraklarını aç/kapat"
+                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold bg-blush text-damask border border-damask/20 hover:bg-blush-deep transition-all">
                         <span id="petalStatusDot" class="w-2 h-2 rounded-full bg-damask animate-pulse"></span>
                         <span class="hidden sm:inline">Gül Yaprakları</span>
                     </button>
 
-                    <button id="mobileMenuBtn" aria-label="Menüyü Aç" class="md:hidden p-2.5 rounded-xl text-charcoal hover:bg-blush transition-colors">
+                    <button id="mobileMenuBtn" aria-label="Menüyü Aç"
+                        class="md:hidden p-2.5 rounded-xl text-charcoal hover:bg-blush transition-colors">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
                 </div>
@@ -174,49 +219,71 @@
         </div>
 
         <!-- Mobil Açılır Menü -->
-        <div id="mobileMenu" class="hidden md:hidden bg-cream border-b border-blush-deep px-4 pt-2 pb-6 space-y-2 shadow-lg">
-            <a href="#tarihce" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-blush hover:text-damask">Tarihçe & Rosa Damascena</a>
-            <a href="#uretim-sureci" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-blush hover:text-damask">Hasat ve Damıtma Süreci</a>
-            <a href="#hesaplayici" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-blush hover:text-damask">Gül Yağı Hesaplayıcı</a>
-            <a href="#urunler" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-blush hover:text-damask">Isparta Gül Ürünleri</a>
-            <a href="#gezi-rehberi" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-blush hover:text-damask">Gezi Rehberi</a>
+        <div id="mobileMenu"
+            class="hidden md:hidden bg-cream border-b border-blush-deep px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#tarihce"
+                class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-blush hover:text-damask">Tarihçe
+                & Rosa Damascena</a>
+            <a href="#uretim-sureci"
+                class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-blush hover:text-damask">Hasat
+                ve Damıtma Süreci</a>
+            <a href="#hesaplayici"
+                class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-blush hover:text-damask">Gül
+                Yağı Hesaplayıcı</a>
+            <a href="#urunler"
+                class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-blush hover:text-damask">Isparta
+                Gül Ürünleri</a>
+            <a href="#gezi-rehberi"
+                class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-blush hover:text-damask">Gezi
+                Rehberi</a>
         </div>
     </header>
 
     <!-- =========================================================
          2. HERO SECTION
          ========================================================= -->
-    <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 bg-gradient-to-b from-blush/70 via-cream to-cream">
+    <section
+        class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 bg-gradient-to-b from-blush/70 via-cream to-cream">
         <!-- Düşen Gül Yaprakları Konteyneri -->
         <div id="petalsContainer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
 
         <!-- Dekoratif Arka Plan Botanik SVG -->
-        <svg class="hidden lg:block absolute -right-24 top-8 w-[520px] h-[520px] text-damask/[0.04] pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
-            <path d="M100,15 C120,15 140,35 140,60 C140,85 120,100 100,100 C80,100 60,85 60,60 C60,35 80,15 100,15 Z M100,100 C135,100 170,80 170,45 C170,95 145,140 100,140 C55,140 30,95 30,45 C30,80 65,100 100,100 Z M100,140 L100,190 M100,165 C75,165 55,150 50,135 M100,175 C125,175 145,160 150,145"/>
+        <svg class="hidden lg:block absolute -right-24 top-8 w-[520px] h-[520px] text-damask/[0.04] pointer-events-none"
+            viewBox="0 0 200 200" fill="currentColor">
+            <path
+                d="M100,15 C120,15 140,35 140,60 C140,85 120,100 100,100 C80,100 60,85 60,60 C60,35 80,15 100,15 Z M100,100 C135,100 170,80 170,45 C170,95 145,140 100,140 C55,140 30,95 30,45 C30,80 65,100 100,100 Z M100,140 L100,190 M100,165 C75,165 55,150 50,135 M100,175 C125,175 145,160 150,145" />
         </svg>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <!-- Sol Metin Alanı -->
                 <div class="lg:col-span-7 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-damask/15 shadow-sm mb-6">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-damask/15 shadow-sm mb-6">
                         <span class="w-2 h-2 rounded-full bg-sage"></span>
-                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-damask">Dünyanın Gül Bahçesi • Rosa Damascena</span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-damask">Dünyanın Gül Bahçesi •
+                            Rosa Damascena</span>
                     </div>
 
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-[1.15] tracking-tight mb-6">
+                    <h1
+                        class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-[1.15] tracking-tight mb-6">
                         Şafak Vaktinin Mucizesi: <span class="text-damask italic font-semibold">Isparta Gülü</span>
                     </h1>
 
                     <p class="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-                        Toroslar'ın eteklerinde, 1000 metre rakımdaki serin sabah çiğiyle beslenen <em class="font-serif text-damask font-medium">Rosa damascena</em>, dünya gül yağı üretiminin <strong class="text-charcoal font-semibold">%65'ini</strong> tek başına karşılayarak parfümeri ve kozmetik dünyasının kalbinde yer alıyor.
+                        Toroslar'ın eteklerinde, 1000 metre rakımdaki serin sabah çiğiyle beslenen <em
+                            class="font-serif text-damask font-medium">Rosa damascena</em>, dünya gül yağı üretiminin
+                        <strong class="text-charcoal font-semibold">%65'ini</strong> tek başına karşılayarak parfümeri
+                        ve kozmetik dünyasının kalbinde yer alıyor.
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#uretim-sureci" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-damask text-white font-semibold text-sm sm:text-base shadow-lg shadow-damask/25 hover:bg-damask-light transition-all text-center">
+                        <a href="#uretim-sureci"
+                            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-damask text-white font-semibold text-sm sm:text-base shadow-lg shadow-damask/25 hover:bg-damask-light transition-all text-center">
                             Hasat Yolculuğunu Keşfet
                         </a>
-                        <a href="#hesaplayici" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-damask font-semibold text-sm sm:text-base border border-damask/20 hover:bg-blush transition-all text-center">
+                        <a href="#hesaplayici"
+                            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-damask font-semibold text-sm sm:text-base border border-damask/20 hover:bg-blush transition-all text-center">
                             Gül Yağı Hesaplayıcı
                         </a>
                     </div>
@@ -224,49 +291,66 @@
 
                 <!-- Sağ Botanik İllüstrasyon Kartı -->
                 <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-full max-w-md aspect-[4/5] rounded-[2.5rem] bg-gradient-to-br from-blush-deep via-blush to-white p-6 sm:p-8 shadow-2xl shadow-damask/10 border border-white flex flex-col justify-between overflow-hidden">
-                        <div class="flex items-center justify-between text-xs font-semibold text-damask/80 uppercase tracking-widest">
+                    <div
+                        class="relative w-full max-w-md aspect-[4/5] rounded-[2.5rem] bg-gradient-to-br from-blush-deep via-blush to-white p-6 sm:p-8 shadow-2xl shadow-damask/10 border border-white flex flex-col justify-between overflow-hidden">
+                        <div
+                            class="flex items-center justify-between text-xs font-semibold text-damask/80 uppercase tracking-widest">
                             <span>Botanik Arşiv</span>
                             <span>No. 01 • Isparta</span>
                         </div>
 
                         <!-- Özel Sanat Eseri SVG Rosa Damascena İllüstrasyonu -->
                         <div class="my-auto flex items-center justify-center py-4">
-                            <svg class="w-64 h-64 sm:w-72 sm:h-72 drop-shadow-xl" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <svg class="w-64 h-64 sm:w-72 sm:h-72 drop-shadow-xl" viewBox="0 0 300 300" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
                                 <!-- Sap ve Yapraklar -->
-                                <path d="M150 165 C148 210, 152 245, 150 285" stroke="#3F6212" stroke-width="5" stroke-linecap="round"/>
+                                <path d="M150 165 C148 210, 152 245, 150 285" stroke="#3F6212" stroke-width="5"
+                                    stroke-linecap="round" />
                                 <!-- Sol Botanik Yaprak -->
-                                <path d="M149 215 C115 215, 92 195, 88 175 C115 175, 138 190, 149 215 Z" fill="#4D7C0F" stroke="#3F6212" stroke-width="2"/>
-                                <path d="M149 215 C125 202, 108 190, 95 180" stroke="#ECFCCB" stroke-width="1.2" stroke-linecap="round"/>
+                                <path d="M149 215 C115 215, 92 195, 88 175 C115 175, 138 190, 149 215 Z" fill="#4D7C0F"
+                                    stroke="#3F6212" stroke-width="2" />
+                                <path d="M149 215 C125 202, 108 190, 95 180" stroke="#ECFCCB" stroke-width="1.2"
+                                    stroke-linecap="round" />
                                 <!-- Sağ Botanik Yaprak -->
-                                <path d="M151 238 C185 238, 210 218, 214 196 C186 196, 162 212, 151 238 Z" fill="#3F6212" stroke="#365314" stroke-width="2"/>
-                                <path d="M151 238 C176 224, 194 212, 206 202" stroke="#ECFCCB" stroke-width="1.2" stroke-linecap="round"/>
+                                <path d="M151 238 C185 238, 210 218, 214 196 C186 196, 162 212, 151 238 Z"
+                                    fill="#3F6212" stroke="#365314" stroke-width="2" />
+                                <path d="M151 238 C176 224, 194 212, 206 202" stroke="#ECFCCB" stroke-width="1.2"
+                                    stroke-linecap="round" />
                                 <!-- Dikenler -->
-                                <path d="M148 195 L140 191 L148 201 Z" fill="#3F6212"/>
-                                <path d="M152 256 L160 252 L152 262 Z" fill="#3F6212"/>
+                                <path d="M148 195 L140 191 L148 201 Z" fill="#3F6212" />
+                                <path d="M152 256 L160 252 L152 262 Z" fill="#3F6212" />
                                 <!-- Çanak Yapraklar -->
-                                <path d="M150 168 C128 176, 108 170, 102 158 C120 156, 136 160, 150 168 Z" fill="#3F6212"/>
-                                <path d="M150 168 C172 176, 192 170, 198 158 C180 156, 164 160, 150 168 Z" fill="#3F6212"/>
+                                <path d="M150 168 C128 176, 108 170, 102 158 C120 156, 136 160, 150 168 Z"
+                                    fill="#3F6212" />
+                                <path d="M150 168 C172 176, 192 170, 198 158 C180 156, 164 160, 150 168 Z"
+                                    fill="#3F6212" />
                                 <!-- Dış Taç Yapraklar -->
-                                <path d="M150 166 C95 166, 68 122, 85 82 C102 98, 124 115, 150 166 Z" fill="#FDA4AF"/>
-                                <path d="M150 166 C205 166, 232 122, 215 82 C198 98, 176 115, 150 166 Z" fill="#FB7185"/>
+                                <path d="M150 166 C95 166, 68 122, 85 82 C102 98, 124 115, 150 166 Z" fill="#FDA4AF" />
+                                <path d="M150 166 C205 166, 232 122, 215 82 C198 98, 176 115, 150 166 Z"
+                                    fill="#FB7185" />
                                 <!-- Orta Katman Yapraklar -->
-                                <path d="M150 164 C92 154, 84 96, 114 66 C126 88, 138 122, 150 164 Z" fill="#E11D48"/>
-                                <path d="M150 164 C208 154, 216 96, 186 66 C174 88, 162 122, 150 164 Z" fill="#BE123C"/>
+                                <path d="M150 164 C92 154, 84 96, 114 66 C126 88, 138 122, 150 164 Z" fill="#E11D48" />
+                                <path d="M150 164 C208 154, 216 96, 186 66 C174 88, 162 122, 150 164 Z"
+                                    fill="#BE123C" />
                                 <!-- İç Taç Yapraklar -->
-                                <path d="M150 160 C112 146, 110 88, 150 56 C190 88, 188 146, 150 160 Z" fill="#9E2A4B"/>
+                                <path d="M150 160 C112 146, 110 88, 150 56 C190 88, 188 146, 150 160 Z"
+                                    fill="#9E2A4B" />
                                 <!-- Gonca Merkezi -->
-                                <path d="M150 144 C128 134, 128 96, 150 76 C172 96, 172 134, 150 144 Z" fill="#881337"/>
-                                <path d="M138 102 C145 92, 155 92, 162 102" stroke="#FFE4E6" stroke-width="2" stroke-linecap="round"/>
-                                <path d="M142 114 C148 108, 152 108, 158 114" stroke="#FECDD3" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M150 144 C128 134, 128 96, 150 76 C172 96, 172 134, 150 144 Z"
+                                    fill="#881337" />
+                                <path d="M138 102 C145 92, 155 92, 162 102" stroke="#FFE4E6" stroke-width="2"
+                                    stroke-linecap="round" />
+                                <path d="M142 114 C148 108, 152 108, 158 114" stroke="#FECDD3" stroke-width="1.8"
+                                    stroke-linecap="round" />
                                 <!-- Sabah Çiği Damlaları -->
-                                <circle cx="112" cy="116" r="3.5" fill="#FFFFFF" fill-opacity="0.85"/>
-                                <circle cx="186" cy="108" r="2.8" fill="#FFFFFF" fill-opacity="0.8"/>
+                                <circle cx="112" cy="116" r="3.5" fill="#FFFFFF" fill-opacity="0.85" />
+                                <circle cx="186" cy="108" r="2.8" fill="#FFFFFF" fill-opacity="0.8" />
                             </svg>
                         </div>
 
                         <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-4 border border-damask/10">
-                            <p class="font-serif italic text-damask text-base">"Bir damla gül yağında binlerce sabah çiğinin ve emeğin kokusu saklıdır."</p>
+                            <p class="font-serif italic text-damask text-base">"Bir damla gül yağında binlerce sabah
+                                çiğinin ve emeğin kokusu saklıdır."</p>
                             <p class="text-xs text-charcoal/60 mt-1">Rosa damascena Mill. — Isparta</p>
                         </div>
                     </div>
@@ -275,19 +359,24 @@
 
             <!-- Ana Metrikler Çubuğu -->
             <div class="mt-14 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-deep shadow-sm hover:shadow-md transition-shadow">
+                <div
+                    class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-deep shadow-sm hover:shadow-md transition-shadow">
                     <span class="font-serif text-2xl sm:text-3xl font-bold text-damask block">%65</span>
                     <span class="text-xs sm:text-sm font-medium text-charcoal/75 mt-1 block">Dünya Üretim Payı</span>
                 </div>
-                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-deep shadow-sm hover:shadow-md transition-shadow">
+                <div
+                    class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-deep shadow-sm hover:shadow-md transition-shadow">
                     <span class="font-serif text-2xl sm:text-3xl font-bold text-damask block">4 Ton Gülden</span>
-                    <span class="text-xs sm:text-sm font-medium text-charcoal/75 mt-1 block">Yalnızca 1 Kg Saf Yağ</span>
+                    <span class="text-xs sm:text-sm font-medium text-charcoal/75 mt-1 block">Yalnızca 1 Kg Saf
+                        Yağ</span>
                 </div>
-                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-deep shadow-sm hover:shadow-md transition-shadow">
+                <div
+                    class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-deep shadow-sm hover:shadow-md transition-shadow">
                     <span class="font-serif text-2xl sm:text-3xl font-bold text-damask block">1888</span>
                     <span class="text-xs sm:text-sm font-medium text-charcoal/75 mt-1 block">Yılından Gelen Miras</span>
                 </div>
-                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-deep shadow-sm hover:shadow-md transition-shadow">
+                <div
+                    class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-deep shadow-sm hover:shadow-md transition-shadow">
                     <span class="font-serif text-2xl sm:text-3xl font-bold text-sage block">Mayıs - Haziran</span>
                     <span class="text-xs sm:text-sm font-medium text-charcoal/75 mt-1 block">Büyük Hasat Dönemi</span>
                 </div>
@@ -299,7 +388,7 @@
     <div class="flex items-center justify-center py-4 opacity-50">
         <div class="h-px w-24 bg-damask/30"></div>
         <svg class="w-6 h-6 mx-4 text-damask" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C9.5 6 6 8.5 2 12c4 3.5 7.5 6 10 10 2.5-4 6-6.5 10-10-4-3.5-7.5-6-10-10z"/>
+            <path d="M12 2C9.5 6 6 8.5 2 12c4 3.5 7.5 6 10 10 2.5-4 6-6.5 10-10-4-3.5-7.5-6-10-10z" />
         </svg>
         <div class="h-px w-24 bg-damask/30"></div>
     </div>
@@ -310,22 +399,27 @@
     <section id="tarihce" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-14">
             <span class="text-xs font-bold tracking-[0.2em] uppercase text-sage">Köklü Miras & Coğrafi İşaret</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-4">Bir Bastonun İçinde Başlayan Efsane</h2>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-4">Bir Bastonun İçinde Başlayan
+                Efsane</h2>
             <p class="text-charcoal/75 text-base sm:text-lg">
-                19. yüzyılın sonunda Isparta topraklarıyla buluşan yağ gülü, şehrin iklimi ve bereketli topraklarıyla bütünleşerek eşsiz bir kimlik kazandı.
+                19. yüzyılın sonunda Isparta topraklarıyla buluşan yağ gülü, şehrin iklimi ve bereketli topraklarıyla
+                bütünleşerek eşsiz bir kimlik kazandı.
             </p>
         </div>
 
         <!-- İnteraktif Zaman Tüneli Sekmeleri -->
         <div class="bg-white rounded-3xl p-6 sm:p-10 border border-blush-deep shadow-sm mb-14">
             <div class="flex flex-wrap justify-center gap-3 mb-8" role="tablist">
-                <button data-era="1888" class="era-tab px-6 py-3 rounded-2xl text-sm font-semibold transition-all bg-damask text-white shadow-md">
+                <button data-era="1888"
+                    class="era-tab px-6 py-3 rounded-2xl text-sm font-semibold transition-all bg-damask text-white shadow-md">
                     1888 • İlk Fidanlar
                 </button>
-                <button data-era="1935" class="era-tab px-6 py-3 rounded-2xl text-sm font-semibold transition-all bg-blush text-damask hover:bg-blush-deep">
+                <button data-era="1935"
+                    class="era-tab px-6 py-3 rounded-2xl text-sm font-semibold transition-all bg-blush text-damask hover:bg-blush-deep">
                     1935 • Modern Distilasyon
                 </button>
-                <button data-era="gunumuz" class="era-tab px-6 py-3 rounded-2xl text-sm font-semibold transition-all bg-blush text-damask hover:bg-blush-deep">
+                <button data-era="gunumuz"
+                    class="era-tab px-6 py-3 rounded-2xl text-sm font-semibold transition-all bg-blush text-damask hover:bg-blush-deep">
                     Günümüz • Dünya Liderliği
                 </button>
             </div>
@@ -340,36 +434,42 @@
             <div class="bg-blush/50 rounded-3xl p-7 border border-blush-deep hover:border-damask/30 transition-all">
                 <div class="w-12 h-12 rounded-2xl bg-white text-damask flex items-center justify-center shadow-sm mb-5">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
                     </svg>
                 </div>
                 <h3 class="font-serif text-xl font-bold text-charcoal mb-2">1000+ Metre Rakım ve İklim</h3>
                 <p class="text-sm text-charcoal/75 leading-relaxed">
-                    Göller Yöresi'nin yüksek rakımı ve gece-gündüz sıcaklık farkı, gül yapraklarının strese girmeden yavaşça olgunlaşmasını ve uçucu yağ oranının zirveye çıkmasını sağlar.
+                    Göller Yöresi'nin yüksek rakımı ve gece-gündüz sıcaklık farkı, gül yapraklarının strese girmeden
+                    yavaşça olgunlaşmasını ve uçucu yağ oranının zirveye çıkmasını sağlar.
                 </p>
             </div>
 
             <div class="bg-blush/50 rounded-3xl p-7 border border-blush-deep hover:border-damask/30 transition-all">
                 <div class="w-12 h-12 rounded-2xl bg-white text-sage flex items-center justify-center shadow-sm mb-5">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
                 </div>
                 <h3 class="font-serif text-xl font-bold text-charcoal mb-2">Sabah Çiği ve Yağ Kalitesi</h3>
                 <p class="text-sm text-charcoal/75 leading-relaxed">
-                    Şafak vakti yaprakların üzerine düşen serin çiğ damlaları, <em class="font-serif">citronellol</em> ve <em class="font-serif">geraniol</em> gibi değerli koku bileşenlerini yaprağın içine hapseder.
+                    Şafak vakti yaprakların üzerine düşen serin çiğ damlaları, <em class="font-serif">citronellol</em>
+                    ve <em class="font-serif">geraniol</em> gibi değerli koku bileşenlerini yaprağın içine hapseder.
                 </p>
             </div>
 
             <div class="bg-blush/50 rounded-3xl p-7 border border-blush-deep hover:border-damask/30 transition-all">
                 <div class="w-12 h-12 rounded-2xl bg-white text-damask flex items-center justify-center shadow-sm mb-5">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
                     </svg>
                 </div>
                 <h3 class="font-serif text-xl font-bold text-charcoal mb-2">Coğrafi İşaret Tescilli</h3>
                 <p class="text-sm text-charcoal/75 leading-relaxed">
-                    Isparta Gül Yağı ve Isparta Gülü coğrafi işaret tesciline sahiptir; dünyaca ünlü parfüm markalarının vazgeçilmez ana notası olarak ihraç edilmektedir.
+                    Isparta Gül Yağı ve Isparta Gülü coğrafi işaret tesciline sahiptir; dünyaca ünlü parfüm markalarının
+                    vazgeçilmez ana notası olarak ihraç edilmektedir.
                 </p>
             </div>
         </div>
@@ -382,33 +482,39 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-14">
                 <span class="text-xs font-bold tracking-[0.2em] uppercase text-damask">Bahçeden İmbiklere</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-4">Hasat ve Damıtma Yolculuğu</h2>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-4">Hasat ve Damıtma Yolculuğu
+                </h2>
                 <p class="text-charcoal/75 text-base sm:text-lg">
-                    Gülün içindeki değerli uçucu yağları kaybetmemek için zamana karşı yarışılan dört aşamalı kadim ve bilimsel süreç.
+                    Gülün içindeki değerli uçucu yağları kaybetmemek için zamana karşı yarışılan dört aşamalı kadim ve
+                    bilimsel süreç.
                 </p>
             </div>
 
             <!-- 4 Adım Seçici Butonlar -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-                <button data-step="0" class="process-btn text-left p-5 rounded-2xl border-2 border-damask bg-white shadow-md transition-all">
+                <button data-step="0"
+                    class="process-btn text-left p-5 rounded-2xl border-2 border-damask bg-white shadow-md transition-all">
                     <span class="text-xs font-bold text-damask uppercase tracking-wider">Adım 01</span>
                     <h3 class="font-serif text-lg font-bold text-charcoal mt-1">Şafak Vakti Toplama</h3>
                     <span class="text-xs text-charcoal/60 block mt-1">05:00 - 10:00 Arası Elle Hasat</span>
                 </button>
 
-                <button data-step="1" class="process-btn text-left p-5 rounded-2xl border border-blush-deep bg-white/70 hover:bg-white transition-all">
+                <button data-step="1"
+                    class="process-btn text-left p-5 rounded-2xl border border-blush-deep bg-white/70 hover:bg-white transition-all">
                     <span class="text-xs font-bold text-charcoal/50 uppercase tracking-wider">Adım 02</span>
                     <h3 class="font-serif text-lg font-bold text-charcoal mt-1">Gülhaneye Hızlı Nakil</h3>
                     <span class="text-xs text-charcoal/60 block mt-1">Uçucu Yağların Korunması</span>
                 </button>
 
-                <button data-step="2" class="process-btn text-left p-5 rounded-2xl border border-blush-deep bg-white/70 hover:bg-white transition-all">
+                <button data-step="2"
+                    class="process-btn text-left p-5 rounded-2xl border border-blush-deep bg-white/70 hover:bg-white transition-all">
                     <span class="text-xs font-bold text-charcoal/50 uppercase tracking-wider">Adım 03</span>
                     <h3 class="font-serif text-lg font-bold text-charcoal mt-1">Buhar Distilasyonu</h3>
                     <span class="text-xs text-charcoal/60 block mt-1">Bakır İmbikler ve Modern Kazanlar</span>
                 </button>
 
-                <button data-step="3" class="process-btn text-left p-5 rounded-2xl border border-blush-deep bg-white/70 hover:bg-white transition-all">
+                <button data-step="3"
+                    class="process-btn text-left p-5 rounded-2xl border border-blush-deep bg-white/70 hover:bg-white transition-all">
                     <span class="text-xs font-bold text-charcoal/50 uppercase tracking-wider">Adım 04</span>
                     <h3 class="font-serif text-lg font-bold text-charcoal mt-1">Saf Yağ & Gül Suyu</h3>
                     <span class="text-xs text-charcoal/60 block mt-1">Gülyağı, Gülsuyu ve Konkret</span>
@@ -426,14 +532,18 @@
          5. İNTERAKTİF GÜL YAĞI & HASAT HESAPLAYICI
          ========================================================= -->
     <section id="hesaplayici" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-gradient-to-br from-white via-blush/30 to-blush/70 rounded-[2.5rem] p-6 sm:p-12 border border-blush-deep shadow-xl">
+        <div
+            class="bg-gradient-to-br from-white via-blush/30 to-blush/70 rounded-[2.5rem] p-6 sm:p-12 border border-blush-deep shadow-xl">
             <div class="max-w-3xl mx-auto text-center mb-10">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-damask/10 text-damask text-xs font-bold uppercase tracking-wider mb-3">
+                <span
+                    class="inline-block px-3.5 py-1 rounded-full bg-damask/10 text-damask text-xs font-bold uppercase tracking-wider mb-3">
                     İnteraktif Simülasyon
                 </span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mb-3">Gül Yağı & Hasat Hesaplayıcı</h2>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mb-3">Gül Yağı & Hasat Hesaplayıcı
+                </h2>
                 <p class="text-charcoal/75 text-sm sm:text-base">
-                    Toplanan gül çiçeği ağırlığını değiştirerek kaç adet gül toplandığını, ne kadar saf gül yağı ve doğal gül suyu elde edildiğini anlık olarak hesaplayın.
+                    Toplanan gül çiçeği ağırlığını değiştirerek kaç adet gül toplandığını, ne kadar saf gül yağı ve
+                    doğal gül suyu elde edildiğini anlık olarak hesaplayın.
                 </p>
             </div>
 
@@ -450,11 +560,13 @@
                     </div>
                 </div>
 
-                <input type="range" id="roseWeightSlider" min="10" max="10000" step="10" value="4000" class="rose-slider">
+                <input type="range" id="roseWeightSlider" min="10" max="10000" step="10" value="4000"
+                    class="rose-slider">
 
                 <div class="flex justify-between text-xs font-medium text-charcoal/55 mt-3">
                     <span>10 kg (Küçük Sepet)</span>
-                    <button type="button" id="preset4TonBtn" class="text-damask font-semibold hover:underline">4.000 kg (1 Kg Yağ Standardı)</button>
+                    <button type="button" id="preset4TonBtn" class="text-damask font-semibold hover:underline">4.000 kg
+                        (1 Kg Yağ Standardı)</button>
                     <span>10.000 kg (10 Ton)</span>
                 </div>
             </div>
@@ -463,49 +575,65 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <!-- Çıktı 1: Gül Çiçeği Adedi -->
                 <div class="bg-white rounded-3xl p-6 border border-blush-deep shadow-sm text-center">
-                    <div class="w-11 h-11 rounded-2xl bg-blush text-damask flex items-center justify-center mx-auto mb-3">
+                    <div
+                        class="w-11 h-11 rounded-2xl bg-blush text-damask flex items-center justify-center mx-auto mb-3">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                         </svg>
                     </div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-charcoal/60 block">Yaklaşık Çiçek Adedi</span>
-                    <span id="outFlowerCount" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-2 block">1.520.000</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-charcoal/60 block">Yaklaşık Çiçek
+                        Adedi</span>
+                    <span id="outFlowerCount"
+                        class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-2 block">1.520.000</span>
                     <span class="text-xs text-charcoal/55 mt-1 block">~380 taze çiçek / kg</span>
                 </div>
 
                 <!-- Çıktı 2: Saf Gül Yağı -->
                 <div class="bg-damask text-white rounded-3xl p-6 shadow-lg shadow-damask/20 text-center">
-                    <div class="w-11 h-11 rounded-2xl bg-white/15 text-white flex items-center justify-center mx-auto mb-3">
+                    <div
+                        class="w-11 h-11 rounded-2xl bg-white/15 text-white flex items-center justify-center mx-auto mb-3">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
                         </svg>
                     </div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-blush-deep block">Saf Isparta Gül Yağı</span>
-                    <span id="outRoseOil" class="font-serif text-2xl sm:text-3xl font-bold mt-2 block">1.000 gr (1,00 kg)</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blush-deep block">Saf Isparta Gül
+                        Yağı</span>
+                    <span id="outRoseOil" class="font-serif text-2xl sm:text-3xl font-bold mt-2 block">1.000 gr (1,00
+                        kg)</span>
                     <span class="text-xs text-blush-deep/90 mt-1 block">4.000 kg gülden 1 kg yağ</span>
                 </div>
 
                 <!-- Çıktı 3: Doğal Gül Suyu -->
                 <div class="bg-white rounded-3xl p-6 border border-blush-deep shadow-sm text-center">
-                    <div class="w-11 h-11 rounded-2xl bg-blush text-damask flex items-center justify-center mx-auto mb-3">
+                    <div
+                        class="w-11 h-11 rounded-2xl bg-blush text-damask flex items-center justify-center mx-auto mb-3">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4.97 5.37-7 8.84-7 12a7 7 0 1014 0c0-3.16-2.03-6.63-7-12z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 3c-4.97 5.37-7 8.84-7 12a7 7 0 1014 0c0-3.16-2.03-6.63-7-12z" />
                         </svg>
                     </div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-charcoal/60 block">Doğal Gül Suyu (Hidrosol)</span>
-                    <span id="outRoseWater" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-2 block">3.000 Litre</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-charcoal/60 block">Doğal Gül Suyu
+                        (Hidrosol)</span>
+                    <span id="outRoseWater"
+                        class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-2 block">3.000 Litre</span>
                     <span class="text-xs text-charcoal/55 mt-1 block">1. distilasyon saf gül suyu</span>
                 </div>
 
                 <!-- Çıktı 4: Gereken Hasat İşçiliği -->
                 <div class="bg-white rounded-3xl p-6 border border-blush-deep shadow-sm text-center">
-                    <div class="w-11 h-11 rounded-2xl bg-sage-light text-sage flex items-center justify-center mx-auto mb-3">
+                    <div
+                        class="w-11 h-11 rounded-2xl bg-sage-light text-sage flex items-center justify-center mx-auto mb-3">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-charcoal/60 block">Ortalama Hasat İşçiliği</span>
-                    <span id="outLaborHours" class="font-serif text-2xl sm:text-3xl font-bold text-sage mt-2 block">500 Saat</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-charcoal/60 block">Ortalama Hasat
+                        İşçiliği</span>
+                    <span id="outLaborHours" class="font-serif text-2xl sm:text-3xl font-bold text-sage mt-2 block">500
+                        Saat</span>
                     <span class="text-xs text-charcoal/55 mt-1 block">Ortalama 8 kg / saat elle toplama</span>
                 </div>
             </div>
@@ -520,15 +648,21 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                 <div>
                     <span class="text-xs font-bold tracking-[0.2em] uppercase text-sage">Doğal & Geleneksel</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2">Isparta Gül Ürünleri Kataloğu</h2>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2">Isparta Gül Ürünleri
+                        Kataloğu</h2>
                 </div>
 
                 <!-- Kategori Filtre Butonları -->
                 <div class="flex flex-wrap gap-2" id="productFilters">
-                    <button data-filter="Tümü" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-damask text-white shadow-sm transition-all">Tümü</button>
-                    <button data-filter="Esans & Bakım" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-charcoal hover:bg-blush border border-blush-deep transition-all">Esans & Bakım</button>
-                    <button data-filter="Gastronomi" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-charcoal hover:bg-blush border border-blush-deep transition-all">Gastronomi</button>
-                    <button data-filter="Geleneksel" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-charcoal hover:bg-blush border border-blush-deep transition-all">Geleneksel</button>
+                    <button data-filter="Tümü"
+                        class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-damask text-white shadow-sm transition-all">Tümü</button>
+                    <button data-filter="Esans & Bakım"
+                        class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-charcoal hover:bg-blush border border-blush-deep transition-all">Esans
+                        & Bakım</button>
+                    <button data-filter="Gastronomi"
+                        class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-charcoal hover:bg-blush border border-blush-deep transition-all">Gastronomi</button>
+                    <button data-filter="Geleneksel"
+                        class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-charcoal hover:bg-blush border border-blush-deep transition-all">Geleneksel</button>
                 </div>
             </div>
 
@@ -545,18 +679,24 @@
     <section id="gezi-rehberi" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-14">
             <span class="text-xs font-bold tracking-[0.2em] uppercase text-damask">Rota & Deneyim</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-4">Isparta Gül Turizmi & Gezi Rehberi</h2>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-4">Isparta Gül Turizmi & Gezi
+                Rehberi</h2>
             <p class="text-charcoal/75 text-base sm:text-lg">
-                Pembe gül bahçelerinin arasında yürümek, şafak hasadına katılmak ve geleneksel gülyağı fabrikalarını görmek için en özel duraklar.
+                Pembe gül bahçelerinin arasında yürümek, şafak hasadına katılmak ve geleneksel gülyağı fabrikalarını
+                görmek için en özel duraklar.
             </p>
         </div>
 
         <!-- Destinasyon Kartları -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
             <!-- Güneykent -->
-            <div class="bg-white rounded-3xl overflow-hidden border border-blush-deep shadow-sm hover:shadow-xl transition-all flex flex-col">
-                <div class="h-44 bg-gradient-to-r from-damask to-damask-light p-6 flex flex-col justify-between text-white relative overflow-hidden">
-                    <span class="inline-block w-fit px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-sm">Gül Kasabası</span>
+            <div
+                class="bg-white rounded-3xl overflow-hidden border border-blush-deep shadow-sm hover:shadow-xl transition-all flex flex-col">
+                <div
+                    class="h-44 bg-gradient-to-r from-damask to-damask-light p-6 flex flex-col justify-between text-white relative overflow-hidden">
+                    <span
+                        class="inline-block w-fit px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-sm">Gül
+                        Kasabası</span>
                     <div>
                         <h3 class="font-serif text-2xl font-bold">Güneykent</h3>
                         <p class="text-xs text-blush-deep">Gönen • Isparta Merkez'e 35 km</p>
@@ -564,9 +704,11 @@
                 </div>
                 <div class="p-6 flex-1 flex flex-col justify-between">
                     <p class="text-sm text-charcoal/80 leading-relaxed mb-5">
-                        Isparta gül turizminin kalbi olan Güneykent'te sabah 05:30'da köylülerle birlikte gül toplayabilir, tarihi gül yağı fabrikalarını ve Yunus Emre Türbesi'ni ziyaret edebilirsiniz.
+                        Isparta gül turizminin kalbi olan Güneykent'te sabah 05:30'da köylülerle birlikte gül
+                        toplayabilir, tarihi gül yağı fabrikalarını ve Yunus Emre Türbesi'ni ziyaret edebilirsiniz.
                     </p>
-                    <div class="pt-4 border-t border-blush-deep flex items-center justify-between text-xs font-semibold text-damask">
+                    <div
+                        class="pt-4 border-t border-blush-deep flex items-center justify-between text-xs font-semibold text-damask">
                         <span>Öne Çıkan: Şafak Hasadı Deneyimi</span>
                         <span>Mayıs - Haziran</span>
                     </div>
@@ -574,9 +716,13 @@
             </div>
 
             <!-- Isparta Gül Müzesi -->
-            <div class="bg-white rounded-3xl overflow-hidden border border-blush-deep shadow-sm hover:shadow-xl transition-all flex flex-col">
-                <div class="h-44 bg-gradient-to-r from-sage to-[#4D7C0F] p-6 flex flex-col justify-between text-white relative overflow-hidden">
-                    <span class="inline-block w-fit px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-sm">Kültür & Tarih</span>
+            <div
+                class="bg-white rounded-3xl overflow-hidden border border-blush-deep shadow-sm hover:shadow-xl transition-all flex flex-col">
+                <div
+                    class="h-44 bg-gradient-to-r from-sage to-[#4D7C0F] p-6 flex flex-col justify-between text-white relative overflow-hidden">
+                    <span
+                        class="inline-block w-fit px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-sm">Kültür
+                        & Tarih</span>
                     <div>
                         <h3 class="font-serif text-2xl font-bold">Isparta Gül Müzesi</h3>
                         <p class="text-xs text-sage-light">Isparta Şehir Merkezi</p>
@@ -584,9 +730,11 @@
                 </div>
                 <div class="p-6 flex-1 flex flex-col justify-between">
                     <p class="text-sm text-charcoal/80 leading-relaxed mb-5">
-                        1888'den günümüze gülcülük tarihini, tarihi bakır imbikleri, ilk distilasyon araçlarını ve dünyanın dört bir yanından Isparta gül yağı içeren ikonik parfüm şişelerini görebilirsiniz.
+                        1888'den günümüze gülcülük tarihini, tarihi bakır imbikleri, ilk distilasyon araçlarını ve
+                        dünyanın dört bir yanından Isparta gül yağı içeren ikonik parfüm şişelerini görebilirsiniz.
                     </p>
-                    <div class="pt-4 border-t border-blush-deep flex items-center justify-between text-xs font-semibold text-sage">
+                    <div
+                        class="pt-4 border-t border-blush-deep flex items-center justify-between text-xs font-semibold text-sage">
                         <span>Öne Çıkan: Tarihi Bakır İmbikler</span>
                         <span>Yıl Boyu Açık</span>
                     </div>
@@ -594,9 +742,13 @@
             </div>
 
             <!-- Ardıçlı Köyü -->
-            <div class="bg-white rounded-3xl overflow-hidden border border-blush-deep shadow-sm hover:shadow-xl transition-all flex flex-col">
-                <div class="h-44 bg-gradient-to-r from-[#9E2A4B] to-[#BE123C] p-6 flex flex-col justify-between text-white relative overflow-hidden">
-                    <span class="inline-block w-fit px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-sm">Doğa & Fotoğraf</span>
+            <div
+                class="bg-white rounded-3xl overflow-hidden border border-blush-deep shadow-sm hover:shadow-xl transition-all flex flex-col">
+                <div
+                    class="h-44 bg-gradient-to-r from-[#9E2A4B] to-[#BE123C] p-6 flex flex-col justify-between text-white relative overflow-hidden">
+                    <span
+                        class="inline-block w-fit px-3 py-1 rounded-full bg-white/20 text-xs font-semibold backdrop-blur-sm">Doğa
+                        & Fotoğraf</span>
                     <div>
                         <h3 class="font-serif text-2xl font-bold">Ardıçlı Köyü Bahçeleri</h3>
                         <p class="text-xs text-blush-deep">Gönen • Panoramik Gül Vadisi</p>
@@ -604,9 +756,11 @@
                 </div>
                 <div class="p-6 flex-1 flex flex-col justify-between">
                     <p class="text-sm text-charcoal/80 leading-relaxed mb-5">
-                        Toros yamaçlarına yayılan geniş gül tarlaları ve geleneksel taş evleriyle fotoğraf tutkunları için eşsiz gün doğumu manzaraları ve sakin yürüyüş rotaları sunar.
+                        Toros yamaçlarına yayılan geniş gül tarlaları ve geleneksel taş evleriyle fotoğraf tutkunları
+                        için eşsiz gün doğumu manzaraları ve sakin yürüyüş rotaları sunar.
                     </p>
-                    <div class="pt-4 border-t border-blush-deep flex items-center justify-between text-xs font-semibold text-damask">
+                    <div
+                        class="pt-4 border-t border-blush-deep flex items-center justify-between text-xs font-semibold text-damask">
                         <span>Öne Çıkan: Gün Doğumu Fotoğrafçılığı</span>
                         <span>Mayıs Ortası</span>
                     </div>
@@ -617,26 +771,30 @@
         <!-- Ziyaretçi İpuçları Kutusu -->
         <div class="bg-blush/70 rounded-3xl p-6 sm:p-8 border border-damask/15">
             <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal mb-5 flex items-center gap-2.5">
-                <span class="w-8 h-8 rounded-full bg-damask text-white flex items-center justify-center text-sm">✦</span>
+                <span
+                    class="w-8 h-8 rounded-full bg-damask text-white flex items-center justify-center text-sm">✦</span>
                 Ziyaretçiler İçin Altın Tavsiyeler
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="bg-white/90 rounded-2xl p-5">
                     <h4 class="font-bold text-sm text-damask mb-1.5">1. En İyi Ziyaret Zamanı</h4>
                     <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
-                        Gül bahçelerinin en yoğun çiçek açtığı dönem <strong>15 Mayıs – 20 Haziran</strong> tarihleri arasıdır.
+                        Gül bahçelerinin en yoğun çiçek açtığı dönem <strong>15 Mayıs – 20 Haziran</strong> tarihleri
+                        arasıdır.
                     </p>
                 </div>
                 <div class="bg-white/90 rounded-2xl p-5">
                     <h4 class="font-bold text-sm text-damask mb-1.5">2. Sabah 05:30 Kuralı</h4>
                     <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
-                        Güller güneş yükselmeden toplandığı için bahçeleri pembe çiçeklerle dolu görmek adına gün doğumunda tarlada olun.
+                        Güller güneş yükselmeden toplandığı için bahçeleri pembe çiçeklerle dolu görmek adına gün
+                        doğumunda tarlada olun.
                     </p>
                 </div>
                 <div class="bg-white/90 rounded-2xl p-5">
                     <h4 class="font-bold text-sm text-damask mb-1.5">3. Kıyafet ve Fotoğraf</h4>
                     <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
-                        Sabah çiği nedeniyle ayakkabılarınız ıslanabilir; su geçirmez rahat ayakkabı ve sabah serinliği için ince bir ceket önerilir.
+                        Sabah çiği nedeniyle ayakkabılarınız ıslanabilir; su geçirmez rahat ayakkabı ve sabah serinliği
+                        için ince bir ceket önerilir.
                     </p>
                 </div>
             </div>
@@ -655,9 +813,11 @@
                         <span class="font-serif text-xl font-bold tracking-wider text-white">ISPARTA GÜLÜ • 1888</span>
                     </div>
                     <p class="text-sm text-cream/75 leading-relaxed max-w-md mb-5">
-                        Şafak vakti elleriyle gül toplayan Ispartalı üreticilerimize, gül işçilerimize ve bu kadim mirası nesilden nesile aktaran tüm emekçilere saygıyla.
+                        Şafak vakti elleriyle gül toplayan Ispartalı üreticilerimize, gül işçilerimize ve bu kadim
+                        mirası nesilden nesile aktaran tüm emekçilere saygıyla.
                     </p>
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-blush-deep">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-blush-deep">
                         <span>📍 Isparta Koordinatları:</span>
                         <span>37.7648° N, 30.5566° E</span>
                     </div>
@@ -666,11 +826,15 @@
                 <div class="md:col-span-3">
                     <h4 class="font-serif font-semibold text-white mb-4">Hızlı Bağlantılar</h4>
                     <ul class="space-y-2.5 text-sm text-cream/70">
-                        <li><a href="#tarihce" class="hover:text-blush-deep transition-colors">Tarihçe & Rosa Damascena</a></li>
-                        <li><a href="#uretim-sureci" class="hover:text-blush-deep transition-colors">Hasat ve Damıtma</a></li>
-                        <li><a href="#hesaplayici" class="hover:text-blush-deep transition-colors">Gül Yağı Hesaplayıcı</a></li>
+                        <li><a href="#tarihce" class="hover:text-blush-deep transition-colors">Tarihçe & Rosa
+                                Damascena</a></li>
+                        <li><a href="#uretim-sureci" class="hover:text-blush-deep transition-colors">Hasat ve
+                                Damıtma</a></li>
+                        <li><a href="#hesaplayici" class="hover:text-blush-deep transition-colors">Gül Yağı
+                                Hesaplayıcı</a></li>
                         <li><a href="#urunler" class="hover:text-blush-deep transition-colors">Ürün Kataloğu</a></li>
-                        <li><a href="#gezi-rehberi" class="hover:text-blush-deep transition-colors">Gezi Rehberi</a></li>
+                        <li><a href="#gezi-rehberi" class="hover:text-blush-deep transition-colors">Gezi Rehberi</a>
+                        </li>
                     </ul>
                 </div>
 
@@ -695,9 +859,12 @@
     <!-- =========================================================
          ÜRÜN DETAY MODALI
          ========================================================= -->
-    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
-        <div class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-blush-deep shadow-2xl relative fade-in-up">
-            <button id="closeModalBtn" aria-label="Kapat" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-blush text-damask flex items-center justify-center hover:bg-damask hover:text-white transition-colors">
+    <div id="productModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
+        <div
+            class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-blush-deep shadow-2xl relative fade-in-up">
+            <button id="closeModalBtn" aria-label="Kapat"
+                class="absolute top-5 right-5 w-10 h-10 rounded-full bg-blush text-damask flex items-center justify-center hover:bg-damask hover:text-white transition-colors">
                 ✕
             </button>
             <div id="modalContent">
@@ -946,7 +1113,7 @@
                 const laborHours = Math.round(kg / 8);
 
                 outFlowerCount.textContent = flowers.toLocaleString('tr-TR');
-                
+
                 if (oilGrams >= 1000) {
                     outRoseOil.textContent = `${oilGrams.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} gr (${oilKg.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kg)`;
                 } else {
@@ -1113,4 +1280,5 @@
         });
     </script>
 </body>
+
 </html>
