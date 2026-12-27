@@ -1,0 +1,192 @@
+/* Genel Ayarlar */
+html {
+    scroll-behavior: smooth;
+}
+
+.custom-navbar {
+    background-color: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-bs-theme="light"] .custom-navbar {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+/* Hero Bölümü */
+.hero-section {
+    min-height: 78vh;
+    background: linear-gradient(135deg, #0b132b 0%, #1c2541 55%, #4a0e17 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.ekg-card {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    backdrop-filter: blur(8px);
+}
+
+/* EKG Çizgi Animasyonu */
+.ekg-line {
+    stroke-dasharray: 850;
+    stroke-dashoffset: 850;
+    animation: ekgBeat 2.8s linear infinite;
+    filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.8));
+}
+
+@keyframes ekgBeat {
+    0% {
+        stroke-dashoffset: 850;
+    }
+    70% {
+        stroke-dashoffset: 0;
+    }
+    100% {
+        stroke-dashoffset: -850;
+    }
+}
+
+/* Kart Hover Efektleri */
+.stat-card,
+.duty-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover,
+.duty-card:hover {
+    transform: translateY(-6px);
+}
+
+.icon-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Fermuar Sistemi Simülasyonu */
+.road-container {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    height: 360px;
+    background-color: #2b2f36;
+    border: 4px solid #495057;
+    overflow: hidden;
+}
+
+.lane-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(
+        to bottom,
+        #f8f9fa 0px,
+        #f8f9fa 22px,
+        transparent 22px,
+        transparent 44px
+    );
+    opacity: 0.75;
+}
+
+.car {
+    position: absolute;
+    font-size: 2rem;
+    line-height: 1;
+    transition: transform 0.85s ease-in-out;
+    user-select: none;
+}
+
+.car-left {
+    left: 24%;
+    transform: translateX(-50%);
+}
+
+.car-right {
+    left: 76%;
+    transform: translateX(-50%);
+}
+
+/* Fermuar Aktif Olduğunda Araçlar Kenara Açılır */
+.road-container.fermuar-active .car-left {
+    transform: translateX(-145%) rotate(-8deg);
+}
+
+.road-container.fermuar-active .car-right {
+    transform: translateX(45%) rotate(8deg);
+}
+
+/* Ambulans ve Siren */
+.ambulance {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    width: 54px;
+    height: 82px;
+    background: #ffffff;
+    border: 2px solid #dc3545;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    transition: bottom 2.6s ease-in-out 0.6s;
+    z-index: 5;
+}
+
+.ambulance-label {
+    color: #dc3545;
+    font-weight: 800;
+    font-size: 0.9rem;
+    margin-top: 6px;
+}
+
+.siren-bar {
+    display: flex;
+    gap: 6px;
+}
+
+.siren-light {
+    width: 12px;
+    height: 8px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.siren-red {
+    background-color: #ef4444;
+    animation: flashRed 0.45s infinite alternate;
+}
+
+.siren-blue {
+    background-color: #3b82f6;
+    animation: flashBlue 0.45s infinite alternate;
+}
+
+@keyframes flashRed {
+    from { opacity: 1; box-shadow: 0 0 12px #ef4444; }
+    to { opacity: 0.25; box-shadow: none; }
+}
+
+@keyframes flashBlue {
+    from { opacity: 0.25; box-shadow: none; }
+    to { opacity: 1; box-shadow: 0 0 12px #3b82f6; }
+}
+
+.road-container.fermuar-active .ambulance {
+    bottom: 390px;
+}
+
+/* Tebrik Duvarı Kartı */
+.wall-card {
+    border-left: 4px solid #dc3545 !important;
+}
