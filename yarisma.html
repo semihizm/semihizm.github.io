@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Bilgi Yarışması</title>
+  <link rel="stylesheet" href="yarisma.css">
+</head>
+<body>
+  <main>
+    <h1>Web Bilgi Yarışması</h1>
+
+    <div id="ayar">
+      <h2>Ayarlar</h2>
+      <label><input type="checkbox" id="karistir"> Şıkları karıştır</label>
+      <label>Soru başına süre
+        <select id="sureSecim">
+          <option value="0">Süresiz</option>
+          <option value="10">10 saniye</option>
+          <option value="15">15 saniye</option>
+          <option value="30">30 saniye</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="kaydet" checked> En yüksek puanı sakla</label>
+      <label>Dışarıdan soru yükle (.txt)
+        <input type="file" id="dosyaSec" accept=".txt">
+      </label>
+      <p id="dosyaDurum"></p>
+      <p id="rekor"></p>
+      <button id="basla" class="dugme" type="button">Başla</button>
+    </div>
+
+    <div id="oyun">
+      <div class="ust">
+        <span>Soru <span id="no">1</span> / <span id="toplam">10</span></span>
+        <span id="sureKutu">Süre: <span id="sure">0</span></span>
+        <span>Puan: <span id="puan">0</span></span>
+      </div>
+      <div class="cubuk"><div id="ilerleme"></div></div>
+      <p id="soru"></p>
+      <div id="siklar"></div>
+      <button id="sonraki" class="dugme" type="button">Sonraki Soru</button>
+    </div>
+
+    <div id="sonuc">
+      <h2>Yarışma bitti</h2>
+      <p id="sonucYazi"></p>
+      <button id="yeniden" class="dugme" type="button">Yeniden Başla</button>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="yarisma.js"></script>
+</body>
+</html>
