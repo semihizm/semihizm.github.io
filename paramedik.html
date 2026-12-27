@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>22 Aralık Dünya Paramedikler Günü</title>
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Özel CSS -->
+    <link rel="stylesheet" href="paramedik.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+                <i class="bi bi-heart-pulse-fill text-danger fs-4"></i>
+                <span>22 Aralık <span class="text-danger">Paramedikler Günü</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="#istatistikler">112 Verileri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gorevler">Görevler</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#fermuar">Fermuar Sistemi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#test">112 Testi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#duvar">Tebrik Duvarı</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button id="themeToggle" class="btn btn-outline-secondary btn-sm rounded-pill px-3" type="button">
+                            <i id="themeIcon" class="bi bi-sun-fill me-1"></i>
+                            <span id="themeText">Açık Tema</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Bölümü -->
+    <header class="hero-section text-white d-flex align-items-center">
+        <div class="container py-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="badge bg-danger bg-opacity-75 px-3 py-2 rounded-pill mb-3">
+                        <i class="bi bi-calendar-heart me-1"></i> 22 Aralık Dünya Paramedikler Günü
+                    </span>
+                    <h1 class="display-4 fw-bold mb-3">
+                        Hayata Açılan <span class="text-danger">İlk El</span>, Zamanla Yarışan Kahramanlar
+                    </h1>
+                    <p class="lead text-light opacity-75 mb-4">
+                        Hastane öncesi acil sağlık hizmetlerinin vazgeçilmez neferleri olan tüm paramediklerin ve acil tıp teknisyenlerinin 22 Aralık Dünya Paramedikler Günü kutlu olsun.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#fermuar" class="btn btn-danger btn-lg px-4">
+                            <i class="bi bi-truck-front-fill me-2"></i>Fermuar Sistemini Dene
+                        </a>
+                        <a href="#duvar" class="btn btn-outline-light btn-lg px-4">
+                            <i class="bi bi-chat-heart-fill me-2"></i>Teşekkür Mesajı Bırak
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <div class="ekg-card p-4 rounded-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2 small text-light opacity-75">
+                            <span><i class="bi bi-activity text-danger me-1"></i> CANLI RİTİM</span>
+                            <span class="text-success fw-semibold">72 BPM</span>
+                        </div>
+                        <svg class="ekg-svg w-100" viewBox="0 0 500 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path class="ekg-line"
+                                d="M0 60 L110 60 L130 60 L145 20 L165 105 L185 10 L205 90 L220 60 L260 60 L280 45 L300 60 L350 60 L370 20 L390 105 L410 10 L430 90 L445 60 L500 60"
+                                stroke="#ef4444" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <p class="small text-light opacity-75 mb-0 mt-2">
+                            "Bir hayat kurtarmak, bir dünyayı kurtarmaktır."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- İstatistik Sayaçları -->
+    <section id="istatistikler" class="py-5">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-6 col-lg-3">
+                    <div class="card stat-card h-100 border-0 shadow-sm p-3">
+                        <div class="card-body">
+                            <i class="bi bi-telephone-inbound-fill text-danger fs-2 mb-2"></i>
+                            <h2 class="fw-bold mb-1 counter" data-target="112" data-suffix="">0</h2>
+                            <p class="text-body-secondary small mb-0">Tek Acil Çağrı Numarası</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card stat-card h-100 border-0 shadow-sm p-3">
+                        <div class="card-body">
+                            <i class="bi bi-clock-history text-primary fs-2 mb-2"></i>
+                            <h2 class="fw-bold mb-1 counter" data-target="24" data-suffix="/7">0</h2>
+                            <p class="text-body-secondary small mb-0">Kesintisiz Acil Müdahale</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card stat-card h-100 border-0 shadow-sm p-3">
+                        <div class="card-body">
+                            <i class="bi bi-stopwatch-fill text-warning fs-2 mb-2"></i>
+                            <h2 class="fw-bold mb-1 counter" data-target="10" data-suffix=" dk">0</h2>
+                            <p class="text-body-secondary small mb-0">Kentsel Ortalama Ulaşım Hedefi</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="card stat-card h-100 border-0 shadow-sm p-3">
+                        <div class="card-body">
+                            <i class="bi bi-people-fill text-success fs-2 mb-2"></i>
+                            <h2 class="fw-bold mb-1 counter" data-target="100" data-suffix="%">0</h2>
+                            <p class="text-body-secondary small mb-0">Özveri ve İnsan Odaklı Hizmet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Paramedik Görevleri (Modal Destekli) -->
+    <section id="gorevler" class="py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Paramediklerin Temel Görevleri</h2>
+                <p class="text-body-secondary">Detayları incelemek için kartlara tıklayabilirsin.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card duty-card h-100 border-0 shadow-sm" role="button" data-duty="0">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-danger bg-opacity-10 text-danger mb-3">
+                                <i class="bi bi-heart-pulse fs-3"></i>
+                            </div>
+                            <h5 class="fw-bold">İleri Yaşam Desteği</h5>
+                            <p class="text-body-secondary small">Kalp ve solunum durmalarında anında CPR, defibrilasyon ve ilaç uygulaması.</p>
+                            <span class="text-danger small fw-semibold">Detayları Gör <i class="bi bi-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card duty-card h-100 border-0 shadow-sm" role="button" data-duty="1">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-primary bg-opacity-10 text-primary mb-3">
+                                <i class="bi bi-bandaid fs-3"></i>
+                            </div>
+                            <h5 class="fw-bold">Travma Yönetimi</h5>
+                            <p class="text-body-secondary small">Trafik kazası ve yaralanmalarda kanama kontrolü, omurga sabitleme ve stabilizasyon.</p>
+                            <span class="text-primary small fw-semibold">Detayları Gör <i class="bi bi-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card duty-card h-100 border-0 shadow-sm" role="button" data-duty="2">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-warning bg-opacity-10 text-warning mb-3">
+                                <i class="bi bi-clipboard2-pulse fs-3"></i>
+                            </div>
+                            <h5 class="fw-bold">Olay Yeri Triyajı</h5>
+                            <p class="text-body-secondary small">Çoklu yaralanmalı vakalarda öncelik sırasını belirleyerek kaynakları doğru yönetme.</p>
+                            <span class="text-warning small fw-semibold">Detayları Gör <i class="bi bi-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card duty-card h-100 border-0 shadow-sm" role="button" data-duty="3">
+                        <div class="card-body p-4">
+                            <div class="icon-box bg-success bg-opacity-10 text-success mb-3">
+                                <i class="bi bi-hospital fs-3"></i>
+                            </div>
+                            <h5 class="fw-bold">Güvenli Nakil</h5>
+                            <p class="text-body-secondary small">Hastanın yaşamsal bulgularını takip ederek en uygun sağlık merkezine ulaştırma.</p>
+                            <span class="text-success small fw-semibold">Detayları Gör <i class="bi bi-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İnteraktif Fermuar Sistemi Simülasyonu -->
+    <section id="fermuar" class="py-5">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-5">
+                    <span class="badge bg-danger-subtle text-danger mb-2">Hayat Kurtaran Kural</span>
+                    <h2 class="fw-bold mb-3">Fermuar Sistemi Simülasyonu</h2>
+                    <p class="text-body-secondary">
+                        Trafikte ambulans sireni duyulduğunda sol şeritteki araçlar sola, sağ şeritteki araçlar sağa yanaşarak ortada güvenli bir yaşam koridoru oluşturmalıdır.
+                    </p>
+                    <div id="fermuarStatus" class="alert alert-secondary py-2 px-3 small mb-3">
+                        Durum: Trafik yoğun, ambulans geçiş için koridor bekliyor.
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button id="btnFermuar" class="btn btn-danger px-4">
+                            <i class="bi bi-play-fill me-1"></i>Fermuar Sistemini Uygula
+                        </button>
+                        <button id="btnResetFermuar" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i>Sıfırla
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div id="roadContainer" class="road-container mx-auto rounded-4 shadow-lg">
+                        <div class="lane-divider"></div>
+
+                        <!-- Sol Şerit Araçları -->
+                        <div class="car car-left" style="top: 40px;">🚗</div>
+                        <div class="car car-left" style="top: 135px;">🚙</div>
+                        <div class="car car-left" style="top: 230px;">🚕</div>
+
+                        <!-- Sağ Şerit Araçları -->
+                        <div class="car car-right" style="top: 40px;">🚙</div>
+                        <div class="car car-right" style="top: 135px;">🚗</div>
+                        <div class="car car-right" style="top: 230px;">🚐</div>
+
+                        <!-- Ambulans -->
+                        <div id="ambulance" class="ambulance">
+                            <div class="siren-bar">
+                                <span class="siren-light siren-red"></span>
+                                <span class="siren-light siren-blue"></span>
+                            </div>
+                            <span class="ambulance-label">112</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5 Soruluk 112 Farkındalık Testi -->
+    <section id="test" class="py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">112 Farkındalık Testi</h2>
+                <p class="text-body-secondary">Acil durumlarda doğru bilinenleri 5 soruda test et.</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm rounded-4">
+                        <div class="card-body p-4 p-md-5">
+                            <div id="quizArea">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span id="quizProgress" class="badge bg-danger">Soru 1 / 5</span>
+                                    <span id="quizLiveScore" class="small text-body-secondary fw-semibold">Puan: 0</span>
+                                </div>
+                                <h5 id="quizQuestion" class="fw-bold mb-4"></h5>
+                                <div id="quizOptions" class="d-grid gap-2 mb-3"></div>
+                                <div id="quizFeedback" class="alert d-none small mb-3"></div>
+                                <div class="text-end">
+                                    <button id="btnNextQuestion" class="btn btn-primary d-none">
+                                        Sonraki Soru <i class="bi bi-arrow-right ms-1"></i>
+                                    </button>
+                                </div>
+                            </div>
