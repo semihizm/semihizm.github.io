@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nefes Alan Stitch — Huzurlu Uyku Arkadaşın</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stitch.css">
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Duyurular">
+    <button type="button" class="ann-arrow" id="annPrev" aria-label="Önceki duyuru">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="ann-text" id="annText">Yılbaşına Özel İndirim Başladı</div>
+    <button type="button" class="ann-arrow" id="annNext" aria-label="Sonraki duyuru">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü aç">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <a href="#anasayfa" class="site-logo" data-route="anasayfa">Nefes Alan Stitch</a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Ana menü">
+        <a href="#anasayfa" class="nav-link active" data-route="anasayfa">Ana Sayfa</a>
+        <a href="#urunler" class="nav-link" data-route="urunler">Ürünler</a>
+        <a href="#iletisim" class="nav-link" data-route="iletisim">İletişim</a>
+      </nav>
+
+      <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Sepeti aç">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count-badge" id="headerCartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Views Container -->
+  <main id="appMain">
+    <!-- ==================== ANA SAYFA ==================== -->
+    <section id="view-anasayfa" class="page-view active">
+      <!-- Hero -->
+      <div class="hero-section hero-light">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              Gece Boyunca Seninle<br>
+              <span class="accent-serif">Nefes Alan Stitch.</span>
+            </h1>
+            <p class="hero-subtitle">
+              Gece ne kadar sessiz olursa olsun, seninle birlikte nefes alan sıcak bir "yanındayım" hissi. Ultra yumuşak dokusu ve sıcak gece ışığıyla daha huzurlu uykular.
+            </p>
+            <ul class="hero-benefits">
+              <li>
+                <span class="check-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Sıcak Gece Işığı
+              </li>
+              <li>
+                <span class="check-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Gerçekçi Nefes Ritmi
+              </li>
+              <li>
+                <span class="check-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                14 Gün Koşulsuz İade
+              </li>
+            </ul>
+            <a href="#urun/mavi" class="btn-primary btn-lg" data-route="urun/mavi">HEMEN İNCELE</a>
+          </div>
+          <div class="hero-media">
+            <div class="hero-img-wrap breathing-glow">
+              <img src="stitch-images/mavi-1.jpg" alt="Nefes Alan Stitch Mavi Peluş">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrolling Features Bar -->
+      <div class="marquee-bar" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-items">
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg> Yılbaşına Özel İndirim Başladı</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg> 14 Gün Koşulsuz İade</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg> Yılbaşına Özel İndirim Başladı</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg> 14 Gün Koşulsuz İade</span>
+          </div>
+          <div class="marquee-items">
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg> Yılbaşına Özel İndirim Başladı</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg> 14 Gün Koşulsuz İade</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg> Yılbaşına Özel İndirim Başladı</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg> 14 Gün Koşulsuz İade</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Products Showcase -->
+      <div class="section-white">
+        <div class="container">
+          <div class="section-header center">
+            <h2>Mavi mi, Pembe mi? <span class="accent-serif">Favorini Seç</span></h2>
+            <p>2 adette ekstra %10, 3 adette ekstra %20 otomatik indirim sepette anında uygulanır.</p>
+          </div>
+          <div class="products-grid" id="homeProductsGrid"></div>
+        </div>
+      </div>
+
+      <!-- 4 Product Benefits -->
+      <div class="section-white section-border-top">
+        <div class="container benefits-split">
+          <div class="benefits-left">
+            <h2>Her Gece <span class="accent-serif">Daha Huzurlu</span></h2>
+            <p class="section-sub">Sadece bir peluş değil; seni sakinleştiren sıcak bir yol arkadaşı.</p>
+            <div class="benefit-cards-2x2">
+              <div class="benefit-card">
+                <div class="icon-circle">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+                </div>
+                <h3>Sıcak Gece Işığı</h3>
+                <p>Göz yormayan yumuşak sarı ışığıyla odana huzurlu ve sakinleştirici bir akşam atmosferi katar.</p>
+              </div>
+              <div class="benefit-card">
+                <div class="icon-circle">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </div>
+                <h3>Gerçekçi Nefes Ritmi</h3>
+                <p>Yavaş ve doğal nefes alma hareketi, günün yorgunluğunu azaltarak rahatlamana yardımcı olur.</p>
+              </div>
+              <div class="benefit-card">
+                <div class="icon-circle">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </div>
+                <h3>Daha Hızlı Uykuya Dalış</h3>
+                <p>Ritmik nefes ve yumuşak ışık birleşimiyle hem yetişkinler hem çocuklar için ideal uyku arkadaşı.</p>
+              </div>
+              <div class="benefit-card">
+                <div class="icon-circle">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </div>
+                <h3>Ultra Yumuşak &amp; Güvenli Doku</h3>
+                <p>Birinci sınıf peluş kumaşıyla sarılmaya doyamayacağın, cilt dostu ve uzun ömürlü tasarım.</p>
+              </div>
+            </div>
+          </div>
+          <div class="benefits-right">
+            <img src="stitch-images/pembe-1.jpg" alt="Nefes Alan Stitch Pembe">
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics -->
+      <div class="section-white section-border-top">
+        <div class="container">
+          <div class="section-header center">
+            <h2>Kullanıcıların <span class="accent-serif">Gerçek Deneyimi</span></h2>
+            <p>Nefes Alan Stitch ile akşam rutinini değiştiren kullanıcılarımızın memnuniyet oranları.</p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-num">%96</div>
+              <h3>Hissetti</h3>
+              <p>İlk geceden itibaren daha sakin ve huzurlu bir uyku ortamı.</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">%94</div>
+              <h3>Fark Etti</h3>
+              <p>Uykuya geçiş süresinde gözle görülür rahatlama.</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">%98</div>
+              <h3>Önerdi</h3>
+              <p>Sevdiklerine hediye olarak gönül rahatlığıyla tavsiye etti.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="section-white section-border-top">
+        <div class="container">
+          <div class="section-header center">
+            <h2>Neden Nefes Alan Stitch <span class="accent-serif">Öne Çıkıyor?</span></h2>
+          </div>
+          <div class="comparison-table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Özellik</th>
+                  <th class="highlight-col">Nefes Alan Stitch<small>Orijinal</small></th>
+                  <th>Sıradan Peluşlar<small>Standart</small></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Gerçekçi Nefes Alma Ritmi</td><td class="highlight-col"><span class="mark-yes">✓</span></td><td><span class="mark-no">✕</span></td></tr>
+                <tr><td>Sıcak &amp; Rahatlatıcı Gece Işığı</td><td class="highlight-col"><span class="mark-yes">✓</span></td><td><span class="mark-no">✕</span></td></tr>
+                <tr><td>Ultra Yumuşak &amp; Cilt Dostu Peluş</td><td class="highlight-col"><span class="mark-yes">✓</span></td><td><span class="mark-no">✕</span></td></tr>
+                <tr><td>Mavi ve Pembe Renk Seçenekleri</td><td class="highlight-col"><span class="mark-yes">✓</span></td><td><span class="mark-no">✕</span></td></tr>
+                <tr><td>2 Adette %10 • 3 Adette %20 İndirim</td><td class="highlight-col"><span class="mark-yes">✓</span></td><td><span class="mark-no">✕</span></td></tr>
+                <tr><td>14 Gün Koşulsuz İade Garantisi</td><td class="highlight-col"><span class="mark-yes">✓</span></td><td><span class="mark-no">✕</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Satisfaction Guarantee -->
+      <div class="section-soft-blue">
+        <div class="container guarantee-box">
+          <div class="guarantee-text">
+            <h2><span class="accent-serif">14 Gün Koşulsuz</span> İade Garantisi</h2>
+            <p>Nefes Alan Stitch'in kalitesine güveniyoruz. Siparişinizden tamamen memnun kalmazsanız 14 gün içinde hiçbir koşul olmadan kolayca iade edebilir, ücretinizin tamamını geri alabilirsiniz.</p>
+            <div class="guarantee-pills">
+              <span>✓ %100 Memnuniyet</span>
+              <span>✓ Hızlı Kargo Seçeneği</span>
+              <span>✓ 14 Gün Kolay İade</span>
+            </div>
+            <a href="#urun/mavi" class="btn-primary btn-lg" data-route="urun/mavi">HEMEN SİPARİŞ VER</a>
+          </div>
+          <div class="guarantee-images">
+            <img src="stitch-images/mavi-1.jpg" alt="Mavi Stitch">
+            <img src="stitch-images/pembe-2.jpg" alt="Pembe Stitch">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ÜRÜNLER SAYFASI ==================== -->
+    <section id="view-urunler" class="page-view">
+      <div class="collection-hero">
+        <div class="container collection-hero-grid">
+          <div>
+            <h1>Nefes Alan <span class="accent-serif-dark">Stitch Koleksiyonu.</span></h1>
+            <ul class="collection-benefits">
+              <li>✓ Ücretsiz Kargo</li>
+              <li>✓ 14 Gün Koşulsuz İade</li>
+              <li>✓ 2 Adette %10 • 3 Adette %20 İndirim</li>
+            </ul>
+          </div>
+          <div class="collection-hero-img">
+            <img src="stitch-images/mavi-1.jpg" alt="Nefes Alan Stitch Koleksiyonu">
+          </div>
+        </div>
+      </div>
+
+      <div class="section-white">
+        <div class="container">
+          <div class="products-grid" id="collectionProductsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ÜRÜN DETAY SAYFASI ==================== -->
+    <section id="view-urun" class="page-view">
+      <div class="section-white pdp-section">
+        <div class="container pdp-grid">
+          <!-- Gallery -->
+          <div class="pdp-gallery">
+            <div class="pdp-main-img">
+              <img id="pdpMainImg" src="stitch-images/mavi-1.jpg" alt="Nefes Alan Stitch">
+            </div>
+            <div class="pdp-thumbs" id="pdpThumbs"></div>
+          </div>
+
+          <!-- Info -->
+          <div class="pdp-info">
+            <div class="pdp-rating">
+              <span class="stars">★★★★★</span>
+              <span>4.8 | 1.649 Değerlendirme</span>
+            </div>
+
+            <h1 class="pdp-title" id="pdpTitle">Nefes Alan Stitch (Mavi)</h1>
+
+            <div class="pdp-price-row">
+              <span class="pdp-price" id="pdpUnitPrice">1.835,90 TL</span>
+              <s class="pdp-compare">2.700,00 TL</s>
+              <span class="pdp-sale-pill">%32 İNDİRİM</span>
+            </div>
+
+            <div class="pdp-urgency">
+              <span class="pulse-dot"></span>
+              <span><strong>Hızlı Gönderim:</strong> Bugün verilen siparişler öncelikli hazırlanır</span>
+            </div>
+
+            <p class="pdp-lead">
+              Gece ne kadar sessiz olursa olsun, seninle birlikte nefes alan sıcak bir "yanındayım" hissi.
+            </p>
+
+            <!-- Benefits Grid (Mavi SVG İkonlar) -->
+            <div class="pdp-benefits-grid">
+              <div class="pdp-benefit-item">
+                <div class="pdp-benefit-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/><circle cx="12" cy="12" r="4"/></svg>
+                </div>
+                <span>Sıcak Gece Işığı</span>
+              </div>
+              <div class="pdp-benefit-item">
+                <div class="pdp-benefit-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <span>Daha Hızlı Uykuya Dalış</span>
+              </div>
+              <div class="pdp-benefit-item">
+                <div class="pdp-benefit-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </div>
+                <span>Gerçekçi Nefes Ritmi</span>
+              </div>
+              <div class="pdp-benefit-item">
+                <div class="pdp-benefit-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </div>
+                <span>Ultra Yumuşak &amp; Güvenli Doku</span>
+              </div>
+            </div>
+
+            <!-- Quantity Breaks (1, 2, 3 Adet + Renk Seçimi) -->
+            <div class="qb-list" id="qbList"></div>
+
+            <!-- Add to Cart Button -->
+            <button type="button" class="btn-primary btn-atc" id="addToCartBtn">
+              Sepete Ekle — <span id="atcBtnPrice">1.835,90 TL</span>
+            </button>
+
+            <div class="pdp-trust-row">
+              <span>✓ 14 Gün Koşulsuz İade Garantisi</span>
+              <span>✓ Ücretsiz Kargo Dahil</span>
+            </div>
+
+            <!-- Per-Product Customer Review -->
+            <div class="pdp-single-review" id="pdpSingleReview"></div>
+
+            <!-- 14 Gün Koşulsuz İade Card (Düz Beyaz + İnce Gri Çizgi) -->
+            <div class="pdp-guarantee-card">
+              <h4>14 Gün Koşulsuz İade Garantisi</h4>
+              <p>Ürünümüzden memnun kalacağınıza güveniyoruz. Tamamen memnun kalmazsanız kolayca iade edebilirsiniz, ücretinizin tamamını iade ediyoruz.</p>
+            </div>
+
+            <!-- Product FAQ Accordion -->
+            <div class="pdp-faq" id="pdpFaq">
+              <div class="faq-item active">
+                <button type="button" class="faq-question">
+                  <span>Ürün Açıklaması</span>
+                  <span class="faq-plus">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Nefes Alan Stitch, gerçekçi nefes alma hareketi ve sıcak sarı gece ışığı ile hem yetişkinler hem de çocuklar için rahatlatıcı bir uyku arkadaşıdır. Birinci sınıf yumuşak peluş dokusuyla uzun ömürlü kullanım sunar.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-question">
+                  <span>Kullanımı Güvenli mi?</span>
+                  <span class="faq-plus">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Evet, cilt dostu ve zararlı madde içermeyen güvenli peluş malzemeden üretilmiştir. Elektronik mekanizma gizli ve korumalı bölmede yer alır.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-question">
+                  <span>Nasıl Kullanılır?</span>
+                  <span class="faq-plus">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Pilleri yerleştirdikten sonra patisindeki gizli düğmeye basarak nefes ritmini ve sıcak gece ışığını tek dokunuşla açıp kapatabilirsiniz.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-question">
+                  <span>Kargo ve İade</span>
+                  <span class="faq-plus">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Tüm siparişlerde ücretsiz standart kargo veya sepette seçebileceğiniz Hızlı Kargo (+100 TL) seçeneği mevcuttur. 14 gün boyunca koşulsuz iade hakkınız vardır.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roadmap -->
+      <div class="section-white section-border-top">
+        <div class="container roadmap-wrap">
+          <div class="section-header center">
+            <h2>Daha Huzurlu Gecelere <span class="accent-serif">Yolculuğunuz.</span></h2>
+            <p>Haftadan haftaya akşam rutininizde yaşanacak pozitif değişimi keşfedin.</p>
+          </div>
+          <div class="roadmap-timeline">
+            <div class="roadmap-step">
+              <div class="roadmap-dot"><span></span></div>
+              <div class="roadmap-content">
+                <span class="roadmap-badge">1. Hafta</span>
+                <h3>Anında Sıcaklık</h3>
+                <p>İlk kullanımdan itibaren sıcak gece ışığı ve yumuşak peluş dokusuyla sakinleştirici bir başlangıç yapın.</p>
+              </div>
+            </div>
+            <div class="roadmap-step">
+              <div class="roadmap-dot"><span></span></div>
+              <div class="roadmap-content">
+                <span class="roadmap-badge">2. Hafta</span>
+                <h3>Belirgin Rahatlama</h3>
+                <p>Ritmik nefes hareketi akşam rutininizin doğal bir parçası haline gelir, zihninizi dinlendirir.</p>
+              </div>
+            </div>
+            <div class="roadmap-step">
+              <div class="roadmap-dot"><span></span></div>
+              <div class="roadmap-content">
+                <span class="roadmap-badge">1. Ay</span>
+                <h3>Kalıcı Huzur</h3>
+                <p>Her gece yanınızda olan güvenilir uyku arkadaşınızla daha dinlenmiş ve enerjik sabahlar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Reviews Grid -->
+      <div class="section-white section-border-top">
+        <div class="container">
+          <div class="section-header center">
+            <h2>Müşteri <span class="accent-serif">Değerlendirmeleri</span></h2>
+            <p>1.649+ doğrulanmış alıcı üzerinden 4.8/5 puan</p>
+          </div>
+          <div class="reviews-grid">
+            <div class="review-card">
+              <div class="review-stars">★★★★★</div>
+              <h4>İlk andan itibaren bayıldım</h4>
+              <p>"Kargo çok hızlı geldi, paketlemesi tertemizdi. Nefes ritmi gerçekten çok huzur verici."</p>
+              <div class="review-author"><strong>Melis A.</strong> <span>Doğrulanmış Alıcı</span></div>
+            </div>
+            <div class="review-card">
+              <div class="review-stars">★★★★★</div>
+              <h4>İkili pakette harika indirim</h4>
+              <p>"Hem mavi hem pembe aldım, 2 adette %10 indirim sepette otomatik düştü. İkisi de yumuşacık."</p>
+              <div class="review-author"><strong>Mert K.</strong> <span>Doğrulanmış Alıcı</span></div>
+            </div>
+            <div class="review-card">
+              <div class="review-stars">★★★★★</div>
+              <h4>Fotoğraftakinden bile tatlı</h4>
+              <p>"Pembe rengi inanılmaz güzel, karnındaki sıcak ışık gece hiç göz yormuyor. Kesinlikle tavsiye ederim."</p>
+              <div class="review-author"><strong>Zeynep A.</strong> <span>Doğrulanmış Alıcı</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== İLETİŞİM SAYFASI ==================== -->
+    <section id="view-iletisim" class="page-view">
+      <div class="section-white contact-page">
+        <div class="container contact-container">
+          <h1>İletişim</h1>
+          <p class="contact-intro">
+            Nefes Alan Stitch siparişiniz, kargo süreci, iade talepleriniz veya ürünler hakkında merak ettiğiniz her konuda bize aşağıdaki formdan kolayca ulaşabilirsiniz.<br><br>
+            Mesajlarınıza en geç 24 saat içinde özenle dönüş yapıyoruz. 14 gün koşulsuz iade garantimiz ve güvenli alışveriş desteğimizle her zaman yanınızdayız.
+          </p>
+
+          <form class="contact-form" id="contactForm">
+            <h2>Bize Mesaj Gönderin</h2>
+            <div class="form-row-2">
+              <input type="text" id="cName" placeholder="Adınız" required>
+              <input type="email" id="cEmail" placeholder="E-posta *" required>
+            </div>
+            <input type="tel" id="cPhone" placeholder="Telefon numarası">
+            <textarea id="cMsg" rows="5" placeholder="Mesajınız *" required></textarea>
+            <button type="submit" class="btn-primary">Gönder</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Pure-White Stitch Footer -->
+  <footer class="stitch-footer">
+    <div class="stitch-footer__inner">
+      <div class="stitch-footer__brand">
+        <p>
+          Gece ne kadar sessiz olursa olsun, yanında sıcak bir "yanındayım" hissi.
+          Ultra yumuşak dokusu, gerçekçi nefes ritmi ve huzurlu gece ışığıyla her geceye
+          konfor katıyoruz.
+        </p>
+      </div>
+      <div class="stitch-footer__menu">
+        <h3>Menü</h3>
+        <ul>
+          <li><a href="#anasayfa" data-route="anasayfa">Ana Sayfa</a></li>
+          <li><a href="#urunler" data-route="urunler">Ürünler</a></li>
+          <li><a href="#iletisim" data-route="iletisim">İletişim</a></li>
+        </ul>
+      </div>
+      <div class="stitch-footer__newsletter">
+        <h3>E-postalarımıza abone olun.</h3>
+        <p>Kayıt ol, fırsatlar ve indirimlerden ilk siz haberdar olun!</p>
+        <form id="footerNewsletterForm" class="stitch-footer__form">
+          <input type="email" id="newsletterEmail" placeholder="E-posta" required aria-label="E-posta">
+          <button type="submit">Bize Katıl</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="stitch-footer__social">
+      <a href="#anasayfa" aria-label="Instagram" onclick="event.preventDefault(); showToast('Instagram profili (Demo)');">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="#anasayfa" aria-label="YouTube" onclick="event.preventDefault(); showToast('YouTube kanalı (Demo)');">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+      </a>
+      <a href="#anasayfa" aria-label="TikTok" onclick="event.preventDefault(); showToast('TikTok profili (Demo)');">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.5h-3.4v13.2a2.9 2.9 0 1 1-2.9-3c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.4 6.2V8.8a8.2 8.2 0 0 0 4.8 1.5V6.9c-.3 0-.7-.1-1-.2Z"/></svg>
+      </a>
+    </div>
+
+    <div class="stitch-footer__bottom">
+      <span>© 2026 Nefes Alan Stitch. Tüm hakları saklıdır.</span>
+    </div>
+
+    <button type="button" class="stitch-scroll-top" aria-label="Yukarı çık" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+  </footer>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Sepetiniz">
+    <div class="cart-drawer-header">
+      <h2>Sepetiniz <span class="cart-badge-pill" id="drawerCartCount">0</span></h2>
+      <button type="button" class="cart-close-btn" id="closeCartBtn" aria-label="Sepeti kapat">✕</button>
+    </div>
+
+    <div class="cart-promo-bar">
+      🎉 2 adette %10, 3 adette %20 otomatik indirim!
+    </div>
+
+    <div class="cart-body" id="cartItemsContainer"></div>
+
+    <div class="cart-footer" id="cartFooter">
+      <!-- Hızlı Kargo Toggle -->
+      <div class="fast-shipping-card">
+        <div class="fs-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        </div>
+        <div class="fs-text">
+          <h4>Hızlı Kargo <span>100,00 TL</span></h4>
+          <p>Siparişinizi öncelikli hazırlama ve hızlı teslimatla alın</p>
+        </div>
+        <label class="toggle-switch" aria-label="Hızlı Kargo ekle">
+          <input type="checkbox" id="fastShippingToggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="cart-discount-pill" id="cartAutoDiscountInfo" style="display:none;"></div>
+
+      <div class="cart-summary-row" id="cartSavingsRow">
+        <span>Tasarruf</span>
+        <span class="savings-val" id="cartSavingsVal">-0,00 TL</span>
+      </div>
+      <div class="cart-summary-row cart-total-row">
+        <span id="cartTotalLabel">Toplam: 0 Ürün</span>
+        <div>
+          <s class="cart-compare-total" id="cartCompareTotal"></s>
+          <strong id="cartFinalTotal">0,00 TL</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary btn-checkout" id="checkoutBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        GÜVENLİ ÖDEMEYE GEÇ
+      </button>
+      <div class="cart-guarantee-note">🛡️ 14 Gün Koşulsuz İade Garantisi</div>
+    </div>
+  </aside>
+
+  <!-- Demo Checkout Modal -->
+  <div class="modal-backdrop" id="demoModal">
+    <div class="modal-box">
+      <div class="modal-icon">✓</div>
+      <h3>Sipariş Özeti Hazır (Demo)</h3>
+      <p id="demoModalText"></p>
+      <button type="button" class="btn-primary" id="closeDemoModal">Tamam</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="stitch.js"></script>
+</body>
+</html>
