@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tekirzade — 4'lü Stantlı Seramik Kedi Kupa Seti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tekirzade.css">
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="tz-announcement" role="region" aria-label="Duyurular">
+    <button type="button" class="tz-ann-arrow" id="tzAnnPrev" aria-label="Önceki duyuru">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="tz-ann-text" id="tzAnnText">Yılbaşına Özel %25 İndirim!</div>
+    <button type="button" class="tz-ann-arrow" id="tzAnnNext" aria-label="Sonraki duyuru">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <!-- Sticky Terracotta Header -->
+  <header class="tz-header">
+    <div class="tz-container tz-header-inner">
+      <button type="button" class="tz-mobile-menu-btn" id="tzMobileMenuBtn" aria-label="Menüyü aç">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <a href="#anasayfa" class="tz-logo" data-route="anasayfa">
+        <img src="tekirzade-images/logo.png" alt="Tekirzade">
+      </a>
+
+      <nav class="tz-nav" id="tzMainNav" aria-label="Ana menü">
+        <a href="#anasayfa" class="tz-nav-link active" data-route="anasayfa">Ana Sayfa</a>
+        <a href="#urunler" class="tz-nav-link" data-route="urunler">Ürünler</a>
+        <a href="#iletisim" class="tz-nav-link" data-route="iletisim">İletişim</a>
+      </nav>
+
+      <button type="button" class="tz-cart-btn" id="tzOpenCartBtn" aria-label="Sepeti aç">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="tz-cart-badge" id="tzHeaderCartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="tzMain">
+    <!-- ==================== ANA SAYFA ==================== -->
+    <section id="view-anasayfa" class="tz-view active">
+      <!-- Split Hero -->
+      <div class="tz-hero">
+        <div class="tz-hero-media">
+          <img src="tekirzade-images/sarman-1.jpg" alt="Tekirzade 4'lü Stantlı Seramik Kedi Kupa Seti">
+        </div>
+        <div class="tz-hero-content">
+          <div class="tz-hero-inner">
+            <span class="tz-hero-pill">4'LÜ STANTLI SERAMİK KUPA SETİ</span>
+            <h1>
+              Mutfağına Sıcak<br>
+              <span class="tz-serif-accent">Bir Dokunuş.</span>
+            </h1>
+            <p class="tz-hero-sub">
+              Tekirzade ile kahve keyfiniz hiç bu kadar sevimli olmamıştı. Yer kaplamayan özel metal standı ve 1. sınıf seramik dokusuyla mutfağınızın yeni favorisi.
+            </p>
+            <div class="tz-hero-ticks">
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                1. Sınıf Seramik
+              </span>
+              <span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                Metal Stand Dahil
+              </span>
+            </div>
+            <a href="#urun/sarman" class="tz-btn-primary tz-btn-lg" data-route="urun/sarman">Ürünü Keşfet</a>
+            <div class="tz-hero-rating">
+              <span class="tz-stars">★★★★★</span>
+              <span><strong>4.8/5</strong> · 1480+ Değerlendirme</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marquee Ticker -->
+      <div class="tz-marquee" aria-hidden="true">
+        <div class="tz-marquee-track">
+          <div class="tz-marquee-items">
+            <span>🐾 14 Gün İade Garantisi</span>
+            <span>✨ Yılbaşına Özel %25 İNDİRİM</span>
+            <span>☕ 4'lü Seramik Kupa + Metal Stant</span>
+            <span>📦 Kırılmaya Karşı Özel Paketleme</span>
+          </div>
+          <div class="tz-marquee-items">
+            <span>🐾 14 Gün İade Garantisi</span>
+            <span>✨ Yılbaşına Özel %25 İNDİRİM</span>
+            <span>☕ 4'lü Seramik Kupa + Metal Stant</span>
+            <span>📦 Kırılmaya Karşı Özel Paketleme</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Product Quick-Buy -->
+      <div class="tz-section-white">
+        <div class="tz-container">
+          <div class="tz-featured-grid">
+            <div class="tz-featured-media">
+              <span class="tz-discount-tag">-25% İndirim</span>
+              <img id="homeQuickImg" src="tekirzade-images/sarman-1.jpg" alt="Tekirzade Kupa Seti">
+            </div>
+            <div class="tz-featured-info">
+              <div class="tz-vendor-label">TEKİRZADE</div>
+              <h2>Tekirzade Kupa Seti</h2>
+              <div class="tz-price-row">
+                <span class="tz-price">1.499,25 TL</span>
+                <s class="tz-compare">1.999,00 TL</s>
+                <span class="tz-save-pill">-25% İndirim</span>
+              </div>
+              <p class="tz-tagline">Kahveniz kadar sıcak, kediniz kadar sevimli. 4 adet üst üste dizilen 1. sınıf seramik kupa ve özel siyah metal standı ile birlikte gönderilir.</p>
+
+              <div class="tz-option-label">Model: <strong id="homeQuickModelName">Sarman</strong></div>
+              <div class="tz-model-pills" id="homeModelPills">
+                <button type="button" class="tz-pill active" data-home-model="sarman">Sarman</button>
+                <button type="button" class="tz-pill" data-home-model="calico">Calico</button>
+                <button type="button" class="tz-pill" data-home-model="siyam">Siyam</button>
+                <button type="button" class="tz-pill" data-home-model="smokin">Smokin</button>
+              </div>
+
+              <div class="tz-quick-actions">
+                <div class="tz-qty-box">
+                  <button type="button" id="homeQtyDec" aria-label="Azalt">−</button>
+                  <span id="homeQtyVal">1</span>
+                  <button type="button" id="homeQtyInc" aria-label="Artır">+</button>
+                </div>
+                <button type="button" class="tz-btn-primary tz-btn-flex" id="homeQuickAddBtn">Sepete Ekle</button>
+              </div>
+
+              <a href="#urun/sarman" id="homeViewDetailsLink" class="tz-text-link" data-route="urun/sarman">
+                Tüm ayrıntıları ve 2'li / 3'lü set fırsatlarını görüntüle →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rich Text Banner -->
+      <div class="tz-callout-cream">
+        <div class="tz-container tz-center">
+          <h2>Kahve molalarınıza <span class="tz-serif-accent">patili bir dokunuş!</span></h2>
+          <p>Üst üste dizildiğinde ayakta duran sevimli bir kedi heykeline dönüşen 4 farklı seramik modelini keşfet.</p>
+        </div>
+      </div>
+
+      <!-- 4 Models Showcase -->
+      <div class="tz-section-white">
+        <div class="tz-container">
+          <div class="tz-models-grid" id="homeModelsGrid"></div>
+        </div>
+      </div>
+
+      <!-- Lifestyle Image-with-Text -->
+      <div class="tz-section-cream">
+        <div class="tz-container tz-lifestyle-grid">
+          <div class="tz-lifestyle-img">
+            <img src="tekirzade-images/lifestyle.jpg" alt="Tezgahında Hem Düzen Hem Sevimlilik">
+          </div>
+          <div class="tz-lifestyle-text">
+            <span class="tz-kicker">YER KAPLAMAYAN TASARIM</span>
+            <h2>Tezgahında Hem Düzen <span class="tz-serif-accent">Hem Sevimlilik</span></h2>
+            <p>
+              4 farklı kupa, tek bir dikey alanda! Özel siyah metal standı sayesinde dolapta yer kaplamaz; üst üste dizildiğinde mutfağına karakter katan sevimli bir kedi heykeline dönüşür.
+            </p>
+            <ul class="tz-check-list">
+              <li>✓ 4 adet 1. sınıf porselen/seramik kupa + 1 siyah metal stant</li>
+              <li>✓ Bulaşık makinesinde solmayan yüksek fırınlanmış baskı</li>
+              <li>✓ Kırılmaya karşı çift katmanlı özel korumalı kutu</li>
+            </ul>
+            <a href="#urun/sarman" class="tz-btn-primary" data-route="urun/sarman">Setini Oluştur</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Value Props -->
+      <div class="tz-section-white">
+        <div class="tz-container">
+          <div class="tz-values-grid">
+            <div class="tz-value-card">
+              <div class="tz-value-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              </div>
+              <h3>Ücretsiz Kargo</h3>
+              <p>Ürünlerimizi Türkiye'nin her yerine ücretsiz ve mümkün olan en hızlı şekilde gönderiyoruz.</p>
+            </div>
+            <div class="tz-value-card">
+              <div class="tz-value-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <h3>%100 Güvenli Ödeme</h3>
+              <p>Ödemeleriniz %100 güvenli ve şifrelidir. MasterCard ve Visa güvencesiyle korunmaktadır.</p>
+            </div>
+            <div class="tz-value-card">
+              <div class="tz-value-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+              <h3>İade Garantisi</h3>
+              <p>Herhangi bir kusurlu ürün veya sorun olması durumunda 14 gün içinde bizimle iletişime geçmeniz yeterli!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ÜRÜNLER SAYFASI ==================== -->
+    <section id="view-urunler" class="tz-view">
+      <div class="tz-collection-header">
+        <div class="tz-container tz-center">
+          <span class="tz-kicker">TEKİRZADE KOLEKSİYONU</span>
+          <h1>Tüm Kupa <span class="tz-serif-accent">Modelleri</span></h1>
+          <p>Sarman, Calico, Siyam ve Smokin — 4'lü stantlı seramik kupa setlerinden favorini seç; 2 sette %15, 3 sette %25 ekstra avantaj yakala.</p>
+        </div>
+      </div>
+
+      <div class="tz-section-white">
+        <div class="tz-container">
+          <div class="tz-models-grid" id="collectionModelsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ÜRÜN DETAY SAYFASI ==================== -->
+    <section id="view-urun" class="tz-view">
+      <div class="tz-section-white tz-pdp-section">
+        <div class="tz-container tz-pdp-grid">
+          <!-- Gallery -->
+          <div class="tz-pdp-gallery">
+            <div class="tz-pdp-main">
+              <span class="tz-discount-tag">-25% İndirim</span>
+              <img id="pdpMainImg" src="tekirzade-images/sarman-1.jpg" alt="Tekirzade Kupa Seti">
+            </div>
+            <div class="tz-pdp-thumbs" id="pdpThumbs"></div>
+          </div>
+
+          <!-- Product Info -->
+          <div class="tz-pdp-info">
+            <div class="tz-pdp-rating">
+              <span class="tz-stars">★★★★★</span>
+              <span>4.8 / 5 · 1.480+ Değerlendirme</span>
+            </div>
+            <h1 id="pdpTitle">Tekirzade Kupa Seti</h1>
+            <div class="tz-price-row">
+              <span class="tz-price">1.499,25 TL</span>
+              <s class="tz-compare">1.999,00 TL</s>
+              <span class="tz-save-pill">-25% İndirim</span>
+            </div>
+
+            <div class="tz-highlights">
+              <div>🐱 Birleşince Tamamlanan Özel Kedi Deseni</div>
+              <div>🐾 Yer Kaplamayan İstiflenebilir Tasarım</div>
+              <div>☕ 4 Adet Seramik Kupa + Siyah Metal Stant</div>
+            </div>
+
+            <!-- Quick Model Switcher -->
+            <div class="tz-option-label">Önizlenen Model: <strong id="pdpActiveModelLabel">Sarman</strong></div>
+            <div class="tz-model-pills" id="pdpModelPills">
+              <button type="button" class="tz-pill active" data-pdp-model="sarman">Sarman</button>
+              <button type="button" class="tz-pill" data-pdp-model="calico">Calico</button>
+              <button type="button" class="tz-pill" data-pdp-model="siyam">Siyam</button>
+              <button type="button" class="tz-pill" data-pdp-model="smokin">Smokin</button>
+            </div>
+
+            <!-- Bundle / Quantity Breaks -->
+            <div class="tz-bundle-heading">Paketini Seç, Avantajı Yakala 🐾</div>
+            <div class="tz-bundle-list" id="tzBundleList"></div>
+
+            <!-- Add to Cart Button -->
+            <button type="button" class="tz-btn-primary tz-btn-atc" id="pdpAddToCartBtn">
+              Sepete Ekle — <span id="pdpAtcPrice">1.499,25 TL</span>
+            </button>
+
+            <!-- Shipping Timeline -->
+            <div class="tz-timeline">
+              <div class="tz-tl-step">
+                <div class="tz-tl-dot">🛍️</div>
+                <strong id="tlDate1">Bugün</strong>
+                <span>Sipariş Alındı</span>
+              </div>
+              <div class="tz-tl-line"></div>
+              <div class="tz-tl-step">
+                <div class="tz-tl-dot">📦</div>
+                <strong id="tlDate2">1–3 İş Günü</strong>
+                <span>Kargoya Verildi</span>
+              </div>
+              <div class="tz-tl-line"></div>
+              <div class="tz-tl-step">
+                <div class="tz-tl-dot">🏠</div>
+                <strong id="tlDate3">Özel Korumalı</strong>
+                <span>Teslim Edildi</span>
+              </div>
+            </div>
+
+            <!-- Accordions -->
+            <div class="tz-accordion" id="tzAccordion">
+              <div class="tz-acc-item active">
+                <button type="button" class="tz-acc-head">
+                  <span>Ürün Açıklaması</span>
+                  <span class="tz-acc-plus">+</span>
+                </button>
+                <div class="tz-acc-body">
+                  <p>Dört seramik kupa, bir metal stand. Kupaları standa dizdiğinde tek parça, ayakta duran bir patili dosta dönüşüyor. Kahve saati gelince kafayı kaldır, kupan hazır.</p>
+                  <ul>
+                    <li>4 seramik kupa + 1 siyah metal stand</li>
+                    <li>Dizildiğinde ayakta duran tek bir patili dost</li>
+                    <li>Kahve köşene ya da çalışma masana sıcak bir dokunuş</li>
+                    <li>Hayvansever herkes için unutulmaz hediye</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="tz-acc-item">
+                <button type="button" class="tz-acc-head">
+                  <span>İade ve Değişim</span>
+                  <span class="tz-acc-plus">+</span>
+                </button>
+                <div class="tz-acc-body">
+                  <p>Ürünü teslim aldıktan sonra 14 gün içinde iade talebinde bulunabilirsin. Talebini iletişim sayfasından bize ulaştırman yeterli.</p>
+                </div>
+              </div>
+              <div class="tz-acc-item">
+                <button type="button" class="tz-acc-head">
+                  <span>Kargo ve Teslimat</span>
+                  <span class="tz-acc-plus">+</span>
+                </button>
+                <div class="tz-acc-body">
+                  <p>Siparişler 1-3 iş günü içinde hazırlanıp kargoya verilir. Kargo takip numarası e-posta ile gönderilir. Sepette dilersen Hızlı Kargo ve Korumalı Kargo seçeneklerini ekleyebilirsin.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews Section -->
+      <div class="tz-section-cream">
+        <div class="tz-container">
+          <div class="tz-section-title tz-center">
+            <h2>Müşteri <span class="tz-serif-accent">Yorumları</span></h2>
+            <p>4.8 / 5 puan · 1.480+ doğrulanmış kedi sever yorumu</p>
+          </div>
+          <div class="tz-reviews-grid">
+            <article class="tz-review-card">
+              <div class="tz-stars">★★★★★</div>
+              <p>"Kargoda kırılır mı diye biraz çekinerek sipariş vermiştim ama her parça özenle sarılmış, çiziksiz geldi. Gerçekten çok kaliteli."</p>
+              <div class="tz-review-author"><strong>Eren K.</strong> <span>Doğrulanmış Alıcı</span></div>
+            </article>
+            <article class="tz-review-card">
+              <div class="tz-stars">★★★★★</div>
+              <p>"Kahve makinesinin yanına koydum, tezgâha çok tatlı bir hava kattı. Eve gelen herkes nereden aldığımı soruyor. İyi ki almışım."</p>
+              <div class="tz-review-author"><strong>Pınar F.</strong> <span>Doğrulanmış Alıcı</span></div>
+            </article>
+            <article class="tz-review-card">
+              <div class="tz-stars">★★★★★</div>
+              <p>"İki haftadır her gün filtre kahve içip makinede yıkıyorum, deseninde hiçbir solma olmadı. Boyutu da tam kararında, çok sevdim."</p>
+              <div class="tz-review-author"><strong>Hakan P.</strong> <span>Doğrulanmış Alıcı</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lower Lifestyle Section -->
+      <div class="tz-section-white">
+        <div class="tz-container tz-lifestyle-grid">
+          <div class="tz-lifestyle-img">
+            <img src="tekirzade-images/lifestyle.jpg" alt="Tezgahında Hem Düzen Hem Sevimlilik">
+          </div>
+          <div class="tz-lifestyle-text">
+            <h2>Tezgahında Hem Düzen <span class="tz-serif-accent">Hem Sevimlilik</span></h2>
+            <p>
+              4 farklı kupa, tek bir dikey alanda! Özel siyah metal standı sayesinde dolapta yer kaplamaz; üst üste dizildiğinde mutfağına karakter katan sevimli bir kedi heykeline dönüşür.
+            </p>
+            <button type="button" class="tz-btn-primary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Yukarı Çık ve Setini Seç</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== İLETİŞİM SAYFASI ==================== -->
+    <section id="view-iletisim" class="tz-view">
+      <div class="tz-section-white tz-contact-section">
+        <div class="tz-container tz-contact-wrap">
+          <h1>İletişim</h1>
+          <p class="tz-contact-lead">
+            Tekirzade siparişiniz, kargo süreci, kırılma garantisi veya iade talepleriniz için bize aşağıdaki formdan ulaşabilirsiniz. Tüm mesajlara en geç 24 saat içinde dönüş yapıyoruz.
+          </p>
+          <form class="tz-contact-form" id="tzContactForm">
+            <h2>Bize Mesaj Gönderin</h2>
+            <div class="tz-form-row">
+              <input type="text" placeholder="Adınız" required>
+              <input type="email" placeholder="E-posta *" required>
+            </div>
+            <input type="tel" placeholder="Telefon numarası">
+            <textarea rows="5" placeholder="Mesajınız *" required></textarea>
+            <button type="submit" class="tz-btn-primary">Gönder</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Soft Cream Wave Footer (Tekirzade) -->
+  <div class="tz-footer-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,32 C320,80 1120,0 1440,42 L1440,70 L0,70 Z" fill="#F6EFE5"/></svg>
+  </div>
+  <footer class="tz-footer">
+    <div class="tz-footer-inner">
+      <div class="tz-footer-brand">
+        <p>
+          Her yudumda gülümseten, mutfağına sıcaklık ve karakter katan kedi temalı tasarımlar. 1. sınıf seramik kalitesi ve kırılmaya karşı özel korumalı paketlememizle kahve keyfine keyif katıyoruz.
+        </p>
+      </div>
+      <div class="tz-footer-menu">
+        <h3>Menü</h3>
+        <ul>
+          <li><a href="#anasayfa" data-route="anasayfa">Ana Sayfa</a></li>
+          <li><a href="#urunler" data-route="urunler">Ürünler</a></li>
+          <li><a href="#iletisim" data-route="iletisim">İletişim</a></li>
+        </ul>
+      </div>
+      <div class="tz-footer-newsletter">
+        <h3>E-postalarımıza abone olun.</h3>
+        <p>Kayıt ol, fırsatlar ve indirimlerden ilk siz haberdar olun!</p>
+        <form id="tzNewsletterForm" class="tz-newsletter-form">
+          <input type="email" placeholder="E-posta" required aria-label="E-posta">
+          <button type="submit">Bize Katıl</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="tz-footer-social">
+      <a href="https://www.instagram.com/tekirzade.co/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@Tekirzade" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@tekirzade.kedili" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.5h-3.4v13.2a2.9 2.9 0 1 1-2.9-3c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.4 6.2V8.8a8.2 8.2 0 0 0 4.8 1.5V6.9c-.3 0-.7-.1-1-.2Z"/></svg>
+      </a>
+    </div>
+
+    <div class="tz-footer-bottom">
+      <span>© 2026 Tekirzade. Tüm hakları saklıdır.</span>
+    </div>
+
+    <button type="button" class="tz-scroll-top" aria-label="Yukarı çık" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+  </footer>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="tz-cart-overlay" id="tzCartOverlay"></div>
+  <aside class="tz-cart-drawer" id="tzCartDrawer" aria-label="Sepetiniz">
+    <div class="tz-cart-header">
+      <h2>Sepetiniz <span class="tz-cart-pill" id="tzDrawerCount">0</span></h2>
+      <button type="button" class="tz-cart-close" id="tzCloseCartBtn" aria-label="Sepeti kapat">✕</button>
+    </div>
+
+    <div class="tz-cart-timer">
+      ⏳ İndirim, <strong id="tzCountdown">14:58</strong> dakika içinde sona erecektir!
+    </div>
+
+    <div class="tz-cart-progress-wrap">
+      <div class="tz-cart-progress-text" id="tzProgressText">🚚 Ücretsiz Kargo aktif · 2 sette ekstra %15, 3 sette %25 indirim!</div>
+      <div class="tz-cart-progress-bar"><div class="tz-cart-progress-fill" id="tzProgressFill" style="width: 35%"></div></div>
+    </div>
+
+    <div class="tz-cart-body" id="tzCartItems"></div>
+
+    <div class="tz-cart-footer" id="tzCartFooter">
+      <!-- Upsell 1: Hızlı Kargo (+99 TL) -->
+      <div class="tz-upsell-row">
+        <div class="tz-upsell-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        </div>
+        <div class="tz-upsell-text">
+          <h4>Hızlı Kargo <span>99,00 TL</span></h4>
+          <p>Öncelikli hazırlama ve hızlı gönderim</p>
+        </div>
+        <label class="tz-switch" aria-label="Hızlı Kargo ekle">
+          <input type="checkbox" id="tzFastShippingToggle">
+          <span class="tz-slider"></span>
+        </label>
+      </div>
+
+      <!-- Upsell 2: Korumalı Kargo (+89 TL) -->
+      <div class="tz-upsell-row">
+        <div class="tz-upsell-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <div class="tz-upsell-text">
+          <h4>Korumalı Kargo <span>89,00 TL</span></h4>
+          <p>Kırılmaya karşı sigortalı ekstra korumalı paket</p>
+        </div>
+        <label class="tz-switch" aria-label="Korumalı Kargo ekle">
+          <input type="checkbox" id="tzProtectedShippingToggle">
+          <span class="tz-slider"></span>
+        </label>
+      </div>
+
+      <div class="tz-discount-banner" id="tzAutoDiscountBanner" style="display:none;"></div>
+
+      <div class="tz-summary-row">
+        <span>Tasarruf</span>
+        <span class="tz-savings-val" id="tzCartSavings">-0,00 TL</span>
+      </div>
+      <div class="tz-summary-row tz-total-row">
+        <span id="tzCartTotalLabel">Toplam: 0 Set</span>
+        <div>
+          <s class="tz-compare-total" id="tzCartCompareTotal"></s>
+          <strong id="tzCartFinalTotal">0,00 TL</strong>
+        </div>
+      </div>
+
+      <button type="button" class="tz-btn-primary tz-btn-checkout" id="tzCheckoutBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        GÜVENLİ ÖDEMEYE GEÇ
+      </button>
+      <div class="tz-cart-note">🛡️ 14 Gün Koşulsuz İade &amp; Kırılma Garantisi</div>
+    </div>
+  </aside>
+
+  <!-- Demo Checkout Modal -->
+  <div class="tz-modal-backdrop" id="tzDemoModal">
+    <div class="tz-modal-box">
+      <div class="tz-modal-icon">🐾</div>
+      <h3>Sipariş Özeti Hazır (Demo)</h3>
+      <p id="tzDemoModalText"></p>
+      <button type="button" class="tz-btn-primary" id="tzCloseDemoModal">Tamam</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="tz-toast" id="tzToast"></div>
+
+  <script src="tekirzade.js"></script>
+</body>
+</html>
